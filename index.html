@@ -28,6 +28,8 @@
   <div id="track"><div id="bar"></div></div>
 </div>
 <button id="full">Layar penuh</button>
+<script src="peerjs.js"></script>
+<script src="pasang.js"></script>
 <script src="Build/Web.loader.js"></script>
 <script>
   const by = id => document.getElementById(id);
@@ -35,6 +37,39 @@
   by("canvas").requestPointerLock = async function (options) {
     try { await Element.prototype.requestPointerLock.call(this, options); }
     catch { this.addEventListener("click", () => this.requestPointerLock(options), { once: true }); }
+  };
+  // Unity gives up on a download that breaks halfway and then fails on the empty file. Ask for the missing bytes instead.
+  let broken = false;
+  const download = window.fetch;
+  window.fetch = async (address, options) => {
+    const first = await download(address, options);
+    const version = first.headers.get("ETag") || first.headers.get("Last-Modified");
+    if (!String(address).includes("Build/") || first.status !== 200 || !version || first.headers.get("Content-Encoding")) return first;
+    let reader = first.body.getReader(), received = 0, failures = 0;
+    const resume = async () => {
+      const rest = await download(address, { headers: { Range: `bytes=${received}-`, "If-Range": version } });
+      if (rest.status !== 206) throw new Error(`HTTP ${rest.status}`);
+      reader = rest.body.getReader();
+    };
+    const body = new ReadableStream({
+      async pull(stream) {
+        for (;;) {
+          try {
+            if (!reader) await resume();
+            const { done, value } = await reader.read();
+            if (done) return stream.close();
+            received += value.length;
+            failures = 0;
+            return stream.enqueue(value);
+          } catch (problem) {
+            reader = null;
+            if (++failures > 6) { broken = true; throw problem; }
+            await new Promise(wake => setTimeout(wake, 1000 * failures));
+          }
+        }
+      },
+    });
+    return new Response(body, { status: 200, headers: first.headers });
   };
   createUnityInstance(by("canvas"), {
     dataUrl: "Build/Web.data.unityweb",
@@ -56,7 +91,7 @@
       if (!held) game.SendMessage("Game", "PointerFreed");
     });
     by("canvas").focus();
-  }).catch(problem => by("note").textContent = `Permainan gagal dimuat: ${problem}`);
+  }).catch(problem => by("note").textContent = broken ? "Unduhan terputus. Periksa internet, lalu muat ulang halaman ini." : `Permainan gagal dimuat: ${problem}`);
 </script>
 </body>
 </html>
