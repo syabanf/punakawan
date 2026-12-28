@@ -130,7 +130,7 @@ namespace Akik
             }
             if (SaveSystem.Exists) Item(Loc.T("Lanjutkan", "Continue"), () => GameManager.I.Begin(true), true);
             Item(Loc.T("Mulai baru", "New game"), () => GameManager.I.Begin(false), !SaveSystem.Exists);
-            Item("Sukma Akik", GameManager.I.BeginSiege);
+            Item(Loc.T("Mode Arcade", "Arcade Mode"), GameManager.I.BeginSiege);
             Item(Loc.T("Kontroler HP", "Phone controller"), OpenPhone);
             Item(Loc.T("Pengaturan", "Settings"), () => Turn(Settings));
             Item(Loc.T("English", "Bahasa Indonesia"), SwitchLanguage);
@@ -194,7 +194,7 @@ namespace Akik
                     Line(Loc.T("HP tersambung. Pakai tombol di layar HP untuk bermain.", "Phone connected. Play with the buttons on its screen."), 40, Palette.Hijau);
                     break;
                 case Remot.Link.Failed:
-                    Line(Loc.T("Server pasangan tidak menjawab. Jalankan permainan lewat serve_web.py.", "The pairing server does not answer. Serve the game with serve_web.py."), 60, Palette.Dusk);
+                    Line(Loc.T("Server pasangan tidak menjawab. Periksa internet, lalu coba lagi.", "The pairing server does not answer. Check your internet and try again."), 60, Palette.Dusk);
                     UiKit.Button(page, Loc.T("Coba lagi", "Try again"), Mid, new(0, -40), new(360, 66), phone.Open);
                     break;
                 default:

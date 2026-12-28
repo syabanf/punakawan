@@ -51,6 +51,8 @@
   <div id="arc"></div>
   <div id="lost" hidden></div>
 </div>
+<script src="peerjs.js"></script>
+<script src="pasang.js"></script>
 <script>
 const by = id => document.getElementById(id);
 
@@ -86,7 +88,7 @@ const PADS = {
       [UP, "▲", "▲", "", -38, 62, 20], [DOWN, "▼", "▼", "", -38, 20, 20], [LEFT, "◀", "◀", "", -17, 41, 20], [RIGHT, "▶", "▶", "", -59, 41, 20]],
   },
 };
-const SAYS = { wrong: "Kode itu tidak ada. Periksa layar komputer.", wait: "Terlalu banyak kode salah. Tunggu satu menit.", replaced: "HP lain sudah mengambil alih.", gone: "Permainan di komputer ditutup atau sambungan putus." };
+const SAYS = { wrong: "Kode itu tidak ada. Periksa layar komputer.", wait: "Terlalu banyak kode salah. Tunggu satu menit.", replaced: "HP lain sudah mengambil alih.", taken: "HP lain sedang memakai kode itu.", blocked: "HP tidak bisa menjangkau komputer. Pakai Wi-Fi yang sama.", gone: "Permainan di komputer ditutup atau sambungan putus." };
 
 let socket, code = "", drop = null, retries = 0;
 let mode = "menu", english = false;
@@ -97,7 +99,7 @@ let stick = [0, 0], running = false, held = new Set(), turnX = 0, turnY = 0, sen
 function join() {
   by("note").textContent = "Menyambung";
   drop = null;
-  socket = new WebSocket(`${location.origin.replace(/^http/, "ws")}/pair?code=${code}`);
+  socket = openPair(code);
   socket.onmessage = ({ data }) => {
     if (data === "in") {
       retries = 0;

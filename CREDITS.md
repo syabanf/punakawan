@@ -92,6 +92,10 @@ Hampir semua bangunan, tokoh, hewan, dan tumbuhan di permainan ini berasal dari 
 
 Inter dan [Cinzel](https://github.com/google/fonts/tree/main/ofl/cinzel) (The Cinzel Project Authors), SIL Open Font License 1.1.
 
+## Kode
+
+[PeerJS 1.5.5](https://github.com/peers/peerjs), hak cipta Michelle Bu dan Eric Zhang, lisensi [MIT](https://github.com/peers/peerjs/blob/master/LICENSE). Menghubungkan HP dan komputer di situs web.
+
 ## Dibuat khusus untuk permainan ini
 
 Gua dan tebingnya, pagar bambu, andang, serpihan akik, senjata para jurig, kain Petruk, medan, shader, efek, suara, serta seluruh kode.

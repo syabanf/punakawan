@@ -8,7 +8,7 @@ using Random = UnityEngine.Random;
 namespace Akik
 {
     /// <summary>
-    /// The sky mode "Sukma Akik": the stone lifts Petruk and the war crosses the country in three acts. Kawali under attack, the misty
+    /// The sky mode, "Mode Arcade" in the menu: the stone lifts Petruk and the war crosses the country in three acts. Kawali under attack, the misty
     /// forest of Gunung Sawal with the king of the bats, and a storm over the southern sea where the serpent waits. Rings of light
     /// lead from one to the next. It plays on a borrowed save, so the story is never touched.
     /// </summary>
@@ -76,7 +76,7 @@ namespace Akik
         public static void Begin()
         {
             SaveSystem.Borrow(new SaveData { quest = QuestLine.Length, level = 5, outfit = new[] { 3, 3, 1, 2, 3 } });
-            new GameObject("Sukma Akik").AddComponent<Siege>();
+            new GameObject("Mode Arcade").AddComponent<Siege>();
         }
 
         void Awake()
@@ -111,7 +111,7 @@ namespace Akik
         IEnumerator Run()
         {
             yield return new WaitForSeconds(0.8f);
-            Hud.I.Banner("SUKMA AKIK", Loc.T("Batu mengangkat Petruk. Kabut menyerang Kawali", "The stone lifts Petruk. The fog attacks Kawali"), Palette.Hijau);
+            Hud.I.Banner(Loc.T("MODE ARCADE", "ARCADE MODE"), Loc.T("Batu mengangkat Petruk. Kabut menyerang Kawali", "The stone lifts Petruk. The fog attacks Kawali"), Palette.Hijau);
             yield return new WaitForSeconds(3.4f);
 
             yield return Wave(1, Loc.T("Jatuhkan kawanan kalong kabut", "Bring down the fog bats"), "KKKKKKKK");

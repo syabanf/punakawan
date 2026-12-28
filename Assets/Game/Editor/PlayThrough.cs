@@ -32,7 +32,7 @@ namespace Akik.EditorTools
         public static void BeginWild() => Begin(4, Wild());
 
         /// <summary>Call in Play mode. Flies through the sky mode until it is won or lost.</summary>
-        [MenuItem("Akik/Sukma Akik test")]
+        [MenuItem("Akik/Mode Arcade test")]
         public static void BeginSiege()
         {
             Prepare(Skies());

@@ -14,13 +14,15 @@ Untuk memasangnya di internet, unggah isi `Build/Web` ke hosting statis yang mem
 
 ### HP sebagai kontroler
 
-1. Jalankan `python3 serve_web.py` dan buka permainannya di komputer. HP dan komputer harus di jaringan yang sama.
+1. Buka permainannya di komputer, dari https://syabanf.github.io/punakawan/ atau lewat `python3 serve_web.py`. HP dan komputer harus di jaringan yang sama.
 2. Pilih "Kontroler HP" di layar judul atau menu jeda. Permainan menampilkan kode QR, alamat, dan kode 4 angka.
 3. Pindai QR dengan kamera HP, atau buka alamatnya dan ketik kodenya. HP yang membuka alamat permainan otomatis masuk ke halaman kontroler.
 
-Geser jempol kiri untuk jalan, dorong melewati lingkaran untuk lari. Geser jempol kanan di mana saja untuk memutar kamera. "Panah" tetap membidik sampai diketuk lagi. Tombol di HP berganti sendiri untuk menu, dialog, dan Sukma Akik. Kalau HP terputus, permainan masuk ke jeda dan HP mencoba menyambung lagi.
+Geser jempol kiri untuk jalan, dorong melewati lingkaran untuk lari. Geser jempol kanan di mana saja untuk memutar kamera. "Panah" tetap membidik sampai diketuk lagi. Tombol di HP berganti sendiri untuk menu, dialog, dan Mode Arcade. Kalau HP terputus, permainan masuk ke jeda dan HP mencoba menyambung lagi.
 
-macOS bisa bertanya apakah Python boleh menerima sambungan masuk. HP tidak bisa tersambung sebelum itu diizinkan. Fitur ini butuh `serve_web.py`: hosting statis tetap bisa memainkan gimnya, tanpa kontroler HP. Di internet, taruh `serve_web.py` di belakang proxy HTTPS yang meneruskan WebSocket di `/pair` beserta header `Host` aslinya.
+Lewat `serve_web.py`, server itu sendiri yang meneruskan tombol. macOS bisa bertanya apakah Python boleh menerima sambungan masuk. HP tidak bisa tersambung sebelum itu diizinkan.
+
+Di hosting statis seperti GitHub Pages, HP dan komputer tersambung langsung lewat WebRTC. Server publik PeerJS (`0.peerjs.com`) mempertemukan keduanya dan melihat kode serta alamat IP mereka. Kalau server itu mati, permainannya tetap jalan tanpa kontroler HP. Kodenya ada di `Assets/WebGLTemplates/Akik/pasang.js`.
 
 ## Alur cerita
 
@@ -62,9 +64,9 @@ Titik memancing ada lima: dermaga kampung dan leuwi di Ci Muntur, dermaga talaga
 
 Nyai Entin di pasar menukar semua daging, kulit, dan ikan dengan serpihan akik.
 
-## Sukma Akik: mode terbang
+## Mode Arcade: mode terbang
 
-Pilih "Sukma Akik" di layar judul. Batu mengangkat Petruk ke udara dalam zirah wayang, dan perangnya berpindah tiga kali:
+Pilih "Mode Arcade" di layar judul. Batu mengangkat Petruk ke udara dalam zirah wayang, dan perangnya berpindah tiga kali:
 
 1. **Kawali**, cerah menjelang petang: kawanan kalong kabut, pasukan jurig dan dukun di darat, lalu tiga pasak kabut berupa obelisk batu di tanah lapang yang harus diputus.
 2. **Gunung Sawal**, berkabut: kesatria kabut berwujud Hanoman di atas rimba, lalu Raja Kalong.
@@ -93,7 +95,7 @@ Di gamepad, A naik dan LT turun.
 
 ## Cuaca
 
-Di mode cerita cuaca berganti sendiri. Di Sukma Akik setiap babak punya cuacanya.
+Di mode cerita cuaca berganti sendiri. Di Mode Arcade setiap babak punya cuacanya.
 
 | Cuaca | Pengaruh |
 |---|---|
@@ -118,7 +120,7 @@ Yang kami karang:
 
 - Kehadiran Petruk di Kawali. Petruk punakawan dari dunia wayang, dan tidak ada sumber yang mengaitkannya dengan Galuh.
 - Ki Wira, Empu Sarga, para jurig, kekuatan batu akik, Gua Akik, dan Leuweung Larangan di peta.
-- Seluruh mode Sukma Akik: penerbangan Petruk, kalong kabut, Raja Kalong, pasak kabut, kesatria kabut, dan Naga Segara Kidul. Zirah Petruk di mode ini mengikuti busana wayang, bukan busana prajurit Galuh.
+- Seluruh Mode Arcade: penerbangan Petruk, kalong kabut, Raja Kalong, pasak kabut, kesatria kabut, dan Naga Segara Kidul. Zirah Petruk di mode ini mengikuti busana wayang, bukan busana prajurit Galuh.
 - Seluruh nasib Pitar sesudah pulang, Ambu Rukmi, Wirada, Aki Balangan, dan kabut di kawah.
 - Lembur Pasir, curug, dan kawah di peta. Jarak antartempat di Karang Kamulyan kami rapatkan, dan ukuran serta susunan batunya perkiraan.
 - Denah kota dan tiga halaman istana. Peta dipadatkan, dan Candi Cangkuang dipindah dari Garut ke dekat Kawali.
@@ -134,4 +136,4 @@ Proyek memakai Unity 6000.7.0f1 dengan modul Web dan Blender 5.3. Di Unity, jala
 
 Repositori ini tidak memuat `Build/Web`, hasil build sekitar 73 MB. Buat dengan menu `Akik/3 Build for the web` sebelum menjalankan `serve_web.py`.
 
-Bot penguji memainkan cerita dari langkah mana pun lewat `Akik.EditorTools.PlayThrough.Begin(langkah)` saat Play mode, dan mencatat hasilnya di `Logs/playthrough.txt`. `PlayThrough.BeginWild()` menguji kelima titik memancing dan keempat jenis buruan. `PlayThrough.BeginSiege()` memainkan mode Sukma Akik sampai menang atau kalah.
+Bot penguji memainkan cerita dari langkah mana pun lewat `Akik.EditorTools.PlayThrough.Begin(langkah)` saat Play mode, dan mencatat hasilnya di `Logs/playthrough.txt`. `PlayThrough.BeginWild()` menguji kelima titik memancing dan keempat jenis buruan. `PlayThrough.BeginSiege()` memainkan Mode Arcade sampai menang atau kalah.

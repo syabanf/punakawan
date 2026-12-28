@@ -9,7 +9,7 @@ using UnityEngine.Scripting;
 namespace Akik
 {
     /// <summary>
-    /// A phone as the controller of the web build. The server hands out a code, the phone enters it on kontroler.html, and
+    /// A phone as the controller of the web build. The page hands out a code, the phone enters it on kontroler.html, and
     /// from then on it shows up here as a gamepad with a touch pad for the camera.
     /// </summary>
     [DefaultExecutionOrder(-50)]
@@ -50,7 +50,7 @@ namespace Akik
             DontDestroyOnLoad(I.gameObject);
         }
 
-        /// <summary>Asks the server for a code, unless there is one.</summary>
+        /// <summary>Asks the page for a code, unless there is one.</summary>
         public void Open()
         {
             if (State is not (Link.Off or Link.Failed)) return;
@@ -64,7 +64,7 @@ namespace Akik
             Changed?.Invoke();
         }
 
-        /// <summary>Called by the web page with every message of the server.</summary>
+        /// <summary>Called by the web page with every message of the link.</summary>
         [Preserve]
         public void Receive(string message)
         {
