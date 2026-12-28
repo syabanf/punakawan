@@ -1,0 +1,18 @@
+{
+ "materials": [
+  {
+   "name": "Pitar__mat0",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Pitar_00c.jpg",
+   "normal": "",
+   "metallic": 0.8,
+   "smoothness": 0.0,
+   "mode": "opaque"
+  }
+ ]
+}

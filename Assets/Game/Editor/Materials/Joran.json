@@ -1,0 +1,46 @@
+{
+ "materials": [
+  {
+   "name": "Joran__Side",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Joran_00c.jpg",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.4,
+   "mode": "opaque"
+  },
+  {
+   "name": "Joran__material",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Joran_01c.jpg",
+   "normal": "",
+   "metallic": 0.8,
+   "smoothness": 0.489,
+   "mode": "opaque"
+  },
+  {
+   "name": "Joran__Handle",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Joran_02c.jpg",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.4,
+   "mode": "opaque"
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "materials": [
+  {
+   "name": "Bale__Wood_Texture_Beiz",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Bale_00c.jpg",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.7,
+   "mode": "opaque"
+  },
+  {
+   "name": "Bale__Bamboo_Taxture_1",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Bale_01c.jpg",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.07,
+   "mode": "opaque"
+  },
+  {
+   "name": "Bale__FrontColor",
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "map": "",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.07,
+   "mode": "opaque"
+  },
+  {
+   "name": "Bale__Bamboo_Wall___Copy_1",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Bale_02c.jpg",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.7,
+   "mode": "opaque"
+  },
+  {
+   "name": "Bale__Thatch_or_Straw_1",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Bale_03c.jpg",
+   "normal": "",
+   "metallic": 0,
+   "smoothness": 0.2,
+   "mode": "opaque"
+  }
+ ]
+}

@@ -1,0 +1,116 @@
+{
+ "materials": [
+  {
+   "name": "WargaB__Wolf3D_Eye",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "WargaB_00c.jpg",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "mode": "opaque"
+  },
+  {
+   "name": "WargaB__Wolf3D_Hair",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "WargaB_01c.jpg",
+   "normal": "WargaB_02n.jpg",
+   "metallic": 0.0,
+   "smoothness": 0.1,
+   "mode": "opaque"
+  },
+  {
+   "name": "WargaB__Wolf3D_Outfit_Top",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "WargaB_03c.jpg",
+   "normal": "WargaB_04n.jpg",
+   "metallic": 0.0,
+   "smoothness": 0.179,
+   "mode": "opaque"
+  },
+  {
+   "name": "WargaB__Wolf3D_Outfit_Footwear",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "WargaB_05c.jpg",
+   "normal": "WargaB_06n.jpg",
+   "metallic": 0.0,
+   "smoothness": 0.179,
+   "mode": "opaque"
+  },
+  {
+   "name": "WargaB__Wolf3D_Body",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "WargaB_07c.jpg",
+   "normal": "WargaB_08n.jpg",
+   "metallic": 0.0,
+   "smoothness": 0.169,
+   "mode": "opaque"
+  },
+  {
+   "name": "WargaB__Wolf3D_Teeth",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "WargaB_09c.jpg",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "mode": "opaque"
+  },
+  {
+   "name": "WargaB__Wolf3D_Skin",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "WargaB_10c.jpg",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.139,
+   "mode": "opaque"
+  },
+  {
+   "name": "WargaB__KainPanjang",
+   "color": [
+    0.104,
+    0.024,
+    0.017,
+    1.0
+   ],
+   "map": "",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "mode": "opaque"
+  }
+ ]
+}

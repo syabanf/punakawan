@@ -1,0 +1,32 @@
+{
+ "materials": [
+  {
+   "name": "WargaA__material_0",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "WargaA_00c.jpg",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.2,
+   "mode": "opaque"
+  },
+  {
+   "name": "WargaA__Kain",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "WargaA_01c.jpg",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.2,
+   "mode": "opaque"
+  }
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "materials": [
+  {
+   "name": "Saung2__plank",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Saung2_00c.jpg",
+   "normal": "Saung2_01n.jpg",
+   "metallic": 0,
+   "smoothness": 0.2,
+   "mode": "opaque"
+  },
+  {
+   "name": "Saung2__timber",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Saung2_02c.jpg",
+   "normal": "Saung2_03n.jpg",
+   "metallic": 0,
+   "smoothness": 0.2,
+   "mode": "opaque"
+  },
+  {
+   "name": "Saung2__bamboo",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Saung2_04c.jpg",
+   "normal": "Saung2_05n.jpg",
+   "metallic": 0,
+   "smoothness": 0.2,
+   "mode": "opaque"
+  },
+  {
+   "name": "Saung2__sawali",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Saung2_06c.jpg",
+   "normal": "Saung2_07n.jpg",
+   "metallic": 0,
+   "smoothness": 0.2,
+   "mode": "opaque"
+  },
+  {
+   "name": "Saung2__thatch_edge",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Saung2_08c.png",
+   "normal": "Saung2_09n.jpg",
+   "metallic": 0,
+   "smoothness": 0.2,
+   "mode": "cutout"
+  },
+  {
+   "name": "Saung2__thatch",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Saung2_10c.jpg",
+   "normal": "Saung2_11n.jpg",
+   "metallic": 0,
+   "smoothness": 0.2,
+   "mode": "opaque"
+  }
+ ]
+}

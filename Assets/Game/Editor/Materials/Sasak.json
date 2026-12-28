@@ -1,0 +1,46 @@
+{
+ "materials": [
+  {
+   "name": "Sasak__Ropes",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Sasak_00c.jpg",
+   "normal": "Sasak_01n.jpg",
+   "metallic": 0,
+   "smoothness": 0.2,
+   "mode": "opaque"
+  },
+  {
+   "name": "Sasak__Big_Bamboo",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Sasak_02c.jpg",
+   "normal": "Sasak_03n.jpg",
+   "metallic": 0,
+   "smoothness": 0.2,
+   "mode": "opaque"
+  },
+  {
+   "name": "Sasak__Bamboo",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Sasak_04c.jpg",
+   "normal": "Sasak_05n.jpg",
+   "metallic": 0,
+   "smoothness": 0.2,
+   "mode": "opaque"
+  }
+ ]
+}

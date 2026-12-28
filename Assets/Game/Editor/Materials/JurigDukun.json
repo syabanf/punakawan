@@ -1,0 +1,32 @@
+{
+ "materials": [
+  {
+   "name": "JurigDukun__KulitGolek",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "JurigDukun_00c.jpg",
+   "normal": "JurigDukun_01n.jpg",
+   "metallic": 0.0,
+   "smoothness": 0.4,
+   "mode": "opaque"
+  },
+  {
+   "name": "JurigDukun__GolekRahwana",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "JurigDukun_02c.jpg",
+   "normal": "JurigDukun_03n.jpg",
+   "metallic": 0.0,
+   "smoothness": 0.4,
+   "mode": "opaque"
+  }
+ ]
+}

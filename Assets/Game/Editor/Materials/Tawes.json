@@ -1,0 +1,18 @@
+{
+ "materials": [
+  {
+   "name": "Tawes__m_fish",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Tawes_00c.png",
+   "normal": "",
+   "metallic": 0,
+   "smoothness": 0.2,
+   "mode": "cutout"
+  }
+ ]
+}

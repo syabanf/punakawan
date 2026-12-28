@@ -1,0 +1,18 @@
+{
+ "materials": [
+  {
+   "name": "Cincin__Material_001",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Cincin_00c.jpg",
+   "normal": "Cincin_01n.jpg",
+   "metallic": 0,
+   "smoothness": 0.2,
+   "mode": "opaque"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "materials": [
+  {
+   "name": "Lapak3__Carpet",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Lapak3_00c.jpg",
+   "normal": "Lapak3_01n.jpg",
+   "metallic": 0,
+   "smoothness": 0.2,
+   "mode": "opaque"
+  },
+  {
+   "name": "Lapak3__BaseBody_02",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Lapak3_02c.jpg",
+   "normal": "Lapak3_03n.jpg",
+   "metallic": 0,
+   "smoothness": 0.2,
+   "mode": "opaque"
+  }
+ ]
+}

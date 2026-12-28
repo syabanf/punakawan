@@ -1,0 +1,32 @@
+{
+ "materials": [
+  {
+   "name": "Hanoman__KulitGolek",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Hanoman_00c.jpg",
+   "normal": "Hanoman_01n.jpg",
+   "metallic": 0.0,
+   "smoothness": 0.4,
+   "mode": "opaque"
+  },
+  {
+   "name": "Hanoman__GolekHanoman",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Hanoman_02c.jpg",
+   "normal": "Hanoman_03n.jpg",
+   "metallic": 0.0,
+   "smoothness": 0.4,
+   "mode": "opaque"
+  }
+ ]
+}

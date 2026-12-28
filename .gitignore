@@ -1,0 +1,17 @@
+/Library/
+/Temp/
+/Obj/
+/Logs/
+/UserSettings/
+/Build/
+/Builds/
+*.csproj
+*.sln
+*.slnx
+*.blend1
+.DS_Store
+__pycache__/
+
+# Sketchfab "Free Standard" licence: allowed inside the game, not as files of their own. See README.md.
+/Assets/Game/Models/Naga*.fbx
+/Assets/Game/Textures/Library/Naga*.jpg

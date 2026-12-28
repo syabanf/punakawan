@@ -1,0 +1,32 @@
+{
+ "materials": [
+  {
+   "name": "Panggung__Material",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Panggung_00c.jpg",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.179,
+   "mode": "opaque"
+  },
+  {
+   "name": "Panggung__Lemn_Simplu",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Panggung_01c.jpg",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.179,
+   "mode": "opaque"
+  }
+ ]
+}

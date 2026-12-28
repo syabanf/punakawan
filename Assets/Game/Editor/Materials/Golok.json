@@ -1,0 +1,32 @@
+{
+ "materials": [
+  {
+   "name": "Golok__tajam",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Golok_00c.jpg",
+   "normal": "",
+   "metallic": 0,
+   "smoothness": 0.2,
+   "mode": "opaque"
+  },
+  {
+   "name": "Golok__gagang_001",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Golok_01c.jpg",
+   "normal": "",
+   "metallic": 0,
+   "smoothness": 0.2,
+   "mode": "opaque"
+  }
+ ]
+}

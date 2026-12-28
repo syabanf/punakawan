@@ -1,0 +1,32 @@
+{
+ "materials": [
+  {
+   "name": "Saga__Material_022",
+   "color": [
+    0.596,
+    0.596,
+    0.596,
+    1.0
+   ],
+   "map": "Saga_00c.jpg",
+   "normal": "Saga_01n.jpg",
+   "metallic": 0,
+   "smoothness": 0.2,
+   "mode": "opaque"
+  },
+  {
+   "name": "Saga__Ash_Tree_pjylD2_002",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Saga_02c.png",
+   "normal": "Saga_03n.jpg",
+   "metallic": 0,
+   "smoothness": 0.2,
+   "mode": "cutout"
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "materials": [
+  {
+   "name": "Beringin__Vines_01",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Beringin_00c.png",
+   "normal": "Beringin_01n.jpg",
+   "metallic": 0.0,
+   "smoothness": 0.2,
+   "mode": "cutout"
+  },
+  {
+   "name": "Beringin__Cap_03",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Beringin_02c.jpg",
+   "normal": "Beringin_03n.jpg",
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "mode": "opaque"
+  },
+  {
+   "name": "Beringin__Branches_04",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Beringin_04c.png",
+   "normal": "Beringin_05n.jpg",
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "mode": "cutout"
+  },
+  {
+   "name": "Beringin__Branches_03",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Beringin_06c.png",
+   "normal": "Beringin_07n.jpg",
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "mode": "cutout"
+  },
+  {
+   "name": "Beringin__BanyanTreeLeaves_2",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Beringin_08c.png",
+   "normal": "Beringin_09n.jpg",
+   "metallic": 0.0,
+   "smoothness": 0.2,
+   "mode": "cutout"
+  },
+  {
+   "name": "Beringin__BanyanTreeLeaves_1",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Beringin_10c.png",
+   "normal": "Beringin_11n.jpg",
+   "metallic": 0.0,
+   "smoothness": 0.2,
+   "mode": "cutout"
+  },
+  {
+   "name": "Beringin__BanyanTreeBark",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Beringin_12c.jpg",
+   "normal": "Beringin_13n.jpg",
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "mode": "opaque"
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b54e03afd641c4f84a1638c9cdf0fd78, type: 3}
+  m_Name: GameAssets
+  m_EditorClassIdentifier: Assembly-CSharp::Akik.GameAssets
+  prefabs:
+  - name: Kujang
+    prefab: {fileID: 528610629594467510, guid: 030b0f9f368784019bf1aa5554fdd694, type: 3}
+  - name: Golok
+    prefab: {fileID: 6628727368643342185, guid: 6b782b0b4dbc64ff0bfe0cc02bdebc4d, type: 3}
+  - name: Cincin
+    prefab: {fileID: 3654674716457406550, guid: 35743fff3429547efa0bcb3f0b210b3c, type: 3}
+  - name: Toya
+    prefab: {fileID: 3669749293114490654, guid: 7b8d0d306694d483ba8f284e42e09d37, type: 3}
+  - name: Busur
+    prefab: {fileID: 6318868630409244660, guid: eeb8140fdefe5453c87fec0ced9dcc35, type: 3}
+  - name: Panah
+    prefab: {fileID: 5361755930379369979, guid: 3d93d15fe79f141a59072cfaf2a40551, type: 3}
+  - name: Bumbung
+    prefab: {fileID: 8027451973329946521, guid: 613acf8daef024b149c83a86d81a20d0, type: 3}
+  - name: GolokKabut
+    prefab: {fileID: 8810973525624381218, guid: 9d65fb31afca84974806bc7d4d6e9c09, type: 3}
+  - name: KujangKabut
+    prefab: {fileID: 2318000391832038193, guid: 6313035e1061f4905951efd7dc63378a, type: 3}
+  - name: Gada
+    prefab: {fileID: 5845052219914598910, guid: 2b54f8378701049ed91d98dc332db6f5, type: 3}
+  - name: Joran
+    prefab: {fileID: 2286844756359733641, guid: e6897e98619674bd9a1384f8fc1e3ea8, type: 3}
+  - name: Tawes
+    prefab: {fileID: 9147153060117312883, guid: 05b0dfc7dd0cb4a639c18634099485c3, type: 3}
+  - name: Kancra
+    prefab: {fileID: 1299877511595486722, guid: ede2d07e130864fcab7e5570b5bd9ce4, type: 3}
+  - name: Gabus
+    prefab: {fileID: 287706456845555902, guid: 09511ae16b84f41f5a2b2070116d4add, type: 3}
+  - name: Raka
+    prefab: {fileID: 5629055877422902689, guid: 4b3edbb98143d420980865df45b85c53, type: 3}
+  - name: JurigKabut
+    prefab: {fileID: 3194864669417980380, guid: 397dd3fd1f2604fae96a1d9b12912bff, type: 3}
+  - name: JurigButa
+    prefab: {fileID: 5701240302014887379, guid: 113b7e1d7c6e941adaef07502997f263, type: 3}
+  - name: JurigDukun
+    prefab: {fileID: 7415803662972961727, guid: c463de97a3eb44a99838701826c1eca2, type: 3}
+  - name: DalemKabut
+    prefab: {fileID: 2125298146996473646, guid: c1b0039bf64034e9caee4d0b9c8cea30, type: 3}
+  - name: Wadya
+    prefab: {fileID: 6810947833354906473, guid: 945699a2936ff4dfd9ca4e623e26d214, type: 3}
+  - name: Senapati
+    prefab: {fileID: 8980865165830804992, guid: 083a293ce40ed4bd896750b7cbe1d56b, type: 3}
+  - name: Maung
+    prefab: {fileID: 3556849356417481918, guid: 36535a7f327a441199c919a20c8ff593, type: 3}
+  - name: Kalong
+    prefab: {fileID: 1142653212788797380, guid: f77f08e7fed7f4968a184ece9bf6049e, type: 3}
+  - name: Obelisk
+    prefab: {fileID: 9035749520854191864, guid: ae9b840ce6de34bcfb9eca75b49799a4, type: 3}
+  - name: NagaKepala
+    prefab: {fileID: 4158674337077849434, guid: 3fad843d7e5f844899b96750c30d6c86, type: 3}
+  - name: NagaRuas
+    prefab: {fileID: 6127748295738705966, guid: 54fa731e4836c4b4dba4a72166eb36ca, type: 3}
+  - name: KesatriaHideung
+    prefab: {fileID: 1136881037677616880, guid: 47b2f68bcd2c74d699c5e21364716c73, type: 3}
+  - name: KesatriaBeureum
+    prefab: {fileID: 906084953092768195, guid: 86be2e8d5aa1a4bdf87db4023da00b6f, type: 3}
+  - name: Bolt
+    prefab: {fileID: 2110109834676916732, guid: 81da4ad163eb44e4e8d741dd1ea4ec51, type: 3}
+  - name: Kukumbul
+    prefab: {fileID: 1058843578065869946, guid: 833be83aab82b48fd9cf6f5eb709439c, type: 3}
+  - name: Rusa
+    prefab: {fileID: 2189657828523955069, guid: f556f818396fa4da98e085782431a8f3, type: 3}
+  - name: RusaBikang
+    prefab: {fileID: 8437421349139900759, guid: a77591d1829ba471a8265260d98e08c3, type: 3}
+  - name: Mencek
+    prefab: {fileID: 9046112961716549550, guid: 16a10ec4c4405471f9f33331acab8128, type: 3}
+  - name: Bagong
+    prefab: {fileID: 7901865514142610899, guid: 4dee385e7779a4be2aeab14fd8b3e029, type: 3}
+  - name: Meri
+    prefab: {fileID: 4702018326324465174, guid: c763f44048a624053b938cbf08272d05, type: 3}
+  - name: KiWira
+    prefab: {fileID: 2647051349030442388, guid: 411a198c2f72b405f80a9a1d99b573df, type: 3}
+  - name: Prabu
+    prefab: {fileID: 4830579620788806761, guid: 8989db259ba9f42c8935a9eed3e64d01, type: 3}
+  - name: WargaA
+    prefab: {fileID: 2822206666995349699, guid: 73f900b0533694361876a007e85fde7d, type: 3}
+  - name: WargaB
+    prefab: {fileID: 3530629120154030577, guid: 679ca5b4b50854b559f7c8edbdeed7cf, type: 3}
+  - name: WargaC
+    prefab: {fileID: 5406187905638350317, guid: 6f44f669dcf5240018848c7ff7ec5dc7, type: 3}
+  - name: Pitar
+    prefab: {fileID: 6232139014674118911, guid: dd7ccdcb0906b44b08c3f44571bf077c, type: 3}
+  humanoid: {fileID: 9100000, guid: 4c2059545ce57476cadbef95cf6756d7, type: 2}
+  trail: {fileID: 2100000, guid: 883f7101a049b46b6b4b7864e14eabd5, type: 2}
+  wisp: {fileID: 2100000, guid: c3425ebfe0102484c88f3c99f7384da0, type: 2}
+  spiritSight: {fileID: 2100000, guid: afff2601309bb46bb980c11b3736403c, type: 2}
+  hitFlash: {fileID: 2100000, guid: 7d731c3ec2f934092a1f19fc846173e1, type: 2}
+  glow: {fileID: 2100000, guid: 8d97766f6a182461883cc28b159108ca, type: 2}
+  smoke: {fileID: 2100000, guid: 252a16d23df5e4aa2b785a0169f677c1, type: 2}
+  leaf: {fileID: 2100000, guid: 7eace9b1783964f069d95c68331acf46, type: 2}
+  bird: {fileID: 2100000, guid: 5a54d16a1c3cb4835870aa8d11b4d5bc, type: 2}
+  ribbon: {fileID: 2100000, guid: 2162b3ceeb3264282bfd957d61ceff23, type: 2}
+  wave: {fileID: 2100000, guid: 9c99cf46198a64b37a75b2d8bca80930, type: 2}
+  earth: {fileID: 2100000, guid: d36307aab82a242538fdb2c97a502bfa, type: 2}
+  wood: {fileID: 2100000, guid: bd3f0736975cf459ba4b3e3c69d705d6, type: 2}
+  dissolve: {fileID: 2100000, guid: 1d13dac0320114a7ab92e3cb8ac6e3aa, type: 2}
+  beam: {fileID: 2100000, guid: 661a590ab11ef480d997339f4ff41747, type: 2}
+  shield: {fileID: 2100000, guid: 72a262dbe996a43c79e1b1db277a79a0, type: 2}
+  bodyFont: {fileID: 11400000, guid: 639c31547b66f48ab8de4f9cce1502f4, type: 2}
+  titleFont: {fileID: 11400000, guid: b7e8b39856373413eb31957135730c8d, type: 2}

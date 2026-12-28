@@ -1,0 +1,46 @@
+{
+ "materials": [
+  {
+   "name": "Gapura__brick22_26225",
+   "color": [
+    0.459,
+    0.459,
+    0.459,
+    1.0
+   ],
+   "map": "Gapura_00c.jpg",
+   "normal": "",
+   "metallic": 0.298,
+   "smoothness": 0.0,
+   "mode": "opaque"
+  },
+  {
+   "name": "Gapura__wall2",
+   "color": [
+    0.084,
+    0.084,
+    0.084,
+    1.0
+   ],
+   "map": "Gapura_01c.jpg",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "mode": "opaque"
+  },
+  {
+   "name": "Gapura__rusted2_11447983",
+   "color": [
+    0.036,
+    0.036,
+    0.036,
+    1.0
+   ],
+   "map": "",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.053,
+   "mode": "opaque"
+  }
+ ]
+}

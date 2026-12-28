@@ -1,0 +1,60 @@
+{
+ "materials": [
+  {
+   "name": "Rusa__Deer_Head",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Rusa_00c.jpg",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.4,
+   "mode": "opaque"
+  },
+  {
+   "name": "Rusa__Deer_Body",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Rusa_01c.jpg",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.4,
+   "mode": "opaque"
+  },
+  {
+   "name": "Rusa__Deer_Eye",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Rusa_02c.jpg",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.4,
+   "mode": "opaque"
+  },
+  {
+   "name": "Rusa__Chifre",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Rusa_03c.jpg",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.4,
+   "mode": "opaque"
+  }
+ ]
+}

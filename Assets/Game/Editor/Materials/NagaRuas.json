@@ -1,0 +1,32 @@
+{
+ "materials": [
+  {
+   "name": "NagaRuas__M_fur01",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "NagaRuas_00c.jpg",
+   "normal": "NagaRuas_01n.jpg",
+   "metallic": 0,
+   "smoothness": 0.2,
+   "mode": "opaque"
+  },
+  {
+   "name": "NagaRuas__M_fur02",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "NagaRuas_02c.jpg",
+   "normal": "NagaRuas_03n.jpg",
+   "metallic": 0,
+   "smoothness": 0.2,
+   "mode": "opaque"
+  }
+ ]
+}

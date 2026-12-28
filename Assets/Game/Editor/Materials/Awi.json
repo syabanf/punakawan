@@ -1,0 +1,18 @@
+{
+ "materials": [
+  {
+   "name": "Awi__phong1SG",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Awi_00c.png",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "mode": "cutout"
+  }
+ ]
+}

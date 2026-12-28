@@ -1,0 +1,102 @@
+{
+ "materials": [
+  {
+   "name": "Lapak1__Fabric_22",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Lapak1_00c.jpg",
+   "normal": "",
+   "metallic": 0.51,
+   "smoothness": 0.0,
+   "mode": "opaque"
+  },
+  {
+   "name": "Lapak1__Dirty_Wood_Planks",
+   "color": [
+    0.767,
+    0.767,
+    0.767,
+    1.0
+   ],
+   "map": "Lapak1_01c.jpg",
+   "normal": "Lapak1_02n.jpg",
+   "metallic": 0.431,
+   "smoothness": 0.0,
+   "mode": "opaque"
+  },
+  {
+   "name": "Lapak1__Grapes",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Lapak1_03c.jpg",
+   "normal": "Lapak1_04n.jpg",
+   "metallic": 0.4,
+   "smoothness": 0.0,
+   "mode": "opaque"
+  },
+  {
+   "name": "Lapak1__Chestnut_fine_wood_texture",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Lapak1_05c.jpg",
+   "normal": "Lapak1_06n.jpg",
+   "metallic": 0.73,
+   "smoothness": 0.0,
+   "mode": "opaque"
+  },
+  {
+   "name": "Lapak1__Bananas",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Lapak1_07c.jpg",
+   "normal": "Lapak1_08n.jpg",
+   "metallic": 0.8,
+   "smoothness": 0.0,
+   "mode": "opaque"
+  },
+  {
+   "name": "Lapak1__Apples",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Lapak1_09c.jpg",
+   "normal": "Lapak1_10n.jpg",
+   "metallic": 0.4,
+   "smoothness": 0.0,
+   "mode": "opaque"
+  },
+  {
+   "name": "Lapak1__Dark_iron",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Lapak1_11c.jpg",
+   "normal": "Lapak1_12n.jpg",
+   "metallic": 0,
+   "smoothness": 0.2,
+   "mode": "opaque"
+  }
+ ]
+}

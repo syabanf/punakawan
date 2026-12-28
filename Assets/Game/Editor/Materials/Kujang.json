@@ -1,0 +1,18 @@
+{
+ "materials": [
+  {
+   "name": "Kujang__gagang",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Kujang_00c.jpg",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.7,
+   "mode": "opaque"
+  }
+ ]
+}

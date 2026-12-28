@@ -1,0 +1,32 @@
+{
+ "materials": [
+  {
+   "name": "Pedati__roof32",
+   "color": [
+    0.298,
+    0.298,
+    0.298,
+    1.0
+   ],
+   "map": "Pedati_00c.jpg",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.121,
+   "mode": "opaque"
+  },
+  {
+   "name": "Pedati__planks218",
+   "color": [
+    0.17,
+    0.17,
+    0.17,
+    1.0
+   ],
+   "map": "Pedati_01c.jpg",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "mode": "opaque"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "materials": [
+  {
+   "name": "Rangrang2__BurntWood",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Rangrang2_00c.jpg",
+   "normal": "Rangrang2_01n.jpg",
+   "metallic": 0.0,
+   "smoothness": 0.4,
+   "mode": "opaque"
+  }
+ ]
+}

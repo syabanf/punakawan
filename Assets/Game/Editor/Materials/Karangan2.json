@@ -1,0 +1,18 @@
+{
+ "materials": [
+  {
+   "name": "Karangan2__coast_land_rocks_03",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Karangan2_00c.jpg",
+   "normal": "Karangan2_01n.jpg",
+   "metallic": 0,
+   "smoothness": 0.2,
+   "mode": "opaque"
+  }
+ ]
+}

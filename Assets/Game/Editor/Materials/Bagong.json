@@ -1,0 +1,18 @@
+{
+ "materials": [
+  {
+   "name": "Bagong__Bulu_bagong",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Bagong_00c.jpg",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.2,
+   "mode": "opaque"
+  }
+ ]
+}

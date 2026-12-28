@@ -1,0 +1,18 @@
+{
+ "materials": [
+  {
+   "name": "Prasasti__mesh",
+   "color": [
+    0.967,
+    0.967,
+    0.967,
+    1.0
+   ],
+   "map": "Prasasti_00c.jpg",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "mode": "opaque"
+  }
+ ]
+}

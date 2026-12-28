@@ -1,0 +1,32 @@
+{
+ "materials": [
+  {
+   "name": "Lapak2__Props_04",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Lapak2_00c.jpg",
+   "normal": "Lapak2_01n.jpg",
+   "metallic": 0,
+   "smoothness": 0.2,
+   "mode": "opaque"
+  },
+  {
+   "name": "Lapak2__BaseBody_04",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Lapak2_02c.jpg",
+   "normal": "Lapak2_03n.jpg",
+   "metallic": 0,
+   "smoothness": 0.2,
+   "mode": "opaque"
+  }
+ ]
+}

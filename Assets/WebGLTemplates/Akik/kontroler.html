@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1b1d2c">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Kontroler Punakawan</title>
+<style>
+  @font-face { font-family: Cinzel; src: url(cinzel.ttf); }
+  :root { --ink: #1b1d2c; --night: #11121c; --cream: #f3ebda; --gold: #f2b34c; --red: #d8493a; --green: #2fbf71; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; background: radial-gradient(circle at 50% 40%, #2b2f4a, var(--night) 75%); color: var(--cream); font: 16px Inter, system-ui, sans-serif; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  [hidden] { display: none !important; }
+  h1 { margin: 0; font: 34px Cinzel, serif; color: var(--gold); letter-spacing: .05em; }
+
+  #pair { height: 100%; overflow: auto; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 20px; text-align: center; }
+  #pair p { margin: 0; max-width: 20em; line-height: 1.45; opacity: .85; }
+  #code { width: 5.2em; padding: .15em 0 .15em .3em; border: 2px solid var(--gold); border-radius: 12px; background: #0006; color: var(--cream); font: 52px Cinzel, serif; letter-spacing: .3em; text-align: center; outline: none; }
+  #code:focus { box-shadow: 0 0 0 4px #f2b34c40; }
+  #note { min-height: 1.45em; color: var(--gold); }
+  #pair a { color: inherit; opacity: .6; font-size: 14px; padding: 10px; }
+
+  /* The pad is always wider than high. Held upright, it lies on its side. */
+  #pad { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100dvh; touch-action: none; }
+  @media (orientation: portrait) { #pad { width: 100vh; width: 100dvh; height: 100vw; transform-origin: 0 0; transform: translateX(100vw) rotate(90deg); } }
+  #stick { position: absolute; width: 34vmin; height: 34vmin; margin: -17vmin; left: 30vmin; bottom: 28vmin; border: 2px solid #f2b34c80; border-radius: 50%; background: #0004; pointer-events: none; }
+  #stick.run { border-color: var(--green); box-shadow: 0 0 5vmin #2fbf7180; }
+  #knob { position: absolute; inset: 27%; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #ffdc9a, var(--gold) 45%, #8a5a1c); }
+  #top { position: absolute; top: max(3vmin, env(safe-area-inset-top)); left: 0; right: 0; display: flex; justify-content: center; gap: 2vmin; }
+  button { position: absolute; display: grid; place-content: center; justify-items: center; padding: 0; border: 2px solid #f2b34c90; border-radius: 50%; background: #1b1d2cd0; color: var(--cream); font: 600 3.4vmin/1.15 Inter, system-ui, sans-serif; touch-action: none; }
+  button small { font-size: 2.7vmin; font-weight: 500; color: var(--gold); }
+  #top button { position: static; min-width: 17vmin; height: 11vmin; padding: 0 2.5vmin; border-radius: 3vmin; }
+  button.main { border-color: var(--gold); background: radial-gradient(circle at 40% 30%, #a8362a, #5d1a24); font-size: 4.4vmin; }
+  button.down, button.on { background: var(--gold); color: var(--ink); }
+  button.down small, button.on small { color: var(--ink); }
+  #lost { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); padding: 3vmin 5vmin; border-radius: 3vmin; background: #000b; }
+</style>
+</head>
+<body>
+<form id="pair">
+  <h1>PUNAKAWAN</h1>
+  <p>Di komputer, buka menu Kontroler HP. Masukkan kode yang muncul di sana.</p>
+  <input id="code" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="Kode 4 angka">
+  <p id="note" role="status"></p>
+  <a href="index.html?main">Buka permainannya di perangkat ini</a>
+</form>
+<div id="pad" hidden>
+  <div id="stick"><div id="knob"></div></div>
+  <div id="top"></div>
+  <div id="arc"></div>
+  <div id="lost" hidden></div>
+</div>
+<script>
+const by = id => document.getElementById(id);
+
+// Bits of the mask that Remot.cs reads: the buttons of a gamepad, then its two triggers.
+const UP = 0, DOWN = 1, LEFT = 2, RIGHT = 3, NORTH = 4, EAST = 5, SOUTH = 6, WEST = 7, CROUCH = 8, LOCK = 9, COUNTER = 10, POWER = 11, START = 12, VISION = 13, AIM = 14, RUN = 15;
+
+// bit, label in Indonesian and English, the key the game names in its prompts, then the place: distance of the centre
+// from the right (from the left when negative) and lower edge and the size, in hundredths of the short side. "hold" stays down until the next tap.
+const PAUSE = [START, "Jeda", "Pause", "Esc"], HEAL = [DOWN, "Minum", "Drink", "H"];
+const PADS = {
+  ground: {
+    top: [HEAL, [LEFT, "◀", "◀", "1-4"], [RIGHT, "▶", "▶", "1-4"], [VISION, "Batin", "Eye", "V"], PAUSE],
+    arc: [
+      [WEST, "Serang", "Attack", "", 27, 27, 25, "main"], [SOUTH, "Lompat", "Jump", "Spasi", 50, 15, 17],
+      [EAST, "Hindar", "Dodge", "E", 53, 35, 17], [NORTH, "Tendang", "Kick", "", 43, 53, 17],
+      [COUNTER, "Tangkis", "Counter", "Q", 23, 55, 17], [UP, "Aksi", "Use", "F", 71, 22, 16],
+      [POWER, "Jurus", "Power", "R", 63, 53, 16], [AIM, "Panah", "Bow", "", 73, 41, 16, "hold"],
+      [LOCK, "Kunci", "Lock", "T", 33, 72, 14], [CROUCH, "Endap", "Sneak", "C", 13, 73, 14]],
+  },
+  sky: {
+    top: [HEAL, PAUSE],
+    arc: [
+      [WEST, "Sinar", "Beam", "", 27, 27, 25, "main"], [SOUTH, "Naik", "Climb", "Spasi", 50, 35, 17],
+      [AIM, "Turun", "Sink", "C", 50, 15, 17], [NORTH, "Percik", "Sparks", "", 43, 54, 17],
+      [COUNTER, "Perisai", "Shield", "Q", 23, 55, 17], [EAST, "Melesat", "Dash", "E", 70, 26, 17],
+      [POWER, "Hantam", "Smash", "R", 63, 52, 16], [LOCK, "Kunci", "Lock", "T", 33, 73, 14]],
+  },
+  story: { top: [PAUSE], arc: [[SOUTH, "Lanjut", "Next", "Spasi", 30, 34, 28, "main"]] },
+  menu: {
+    top: [],
+    arc: [
+      [SOUTH, "Pilih", "Select", "", 30, 36, 28, "main"], [START, "Tutup", "Close", "Esc", 60, 24, 18],
+      [UP, "▲", "▲", "", -38, 62, 20], [DOWN, "▼", "▼", "", -38, 20, 20], [LEFT, "◀", "◀", "", -17, 41, 20], [RIGHT, "▶", "▶", "", -59, 41, 20]],
+  },
+};
+const SAYS = { wrong: "Kode itu tidak ada. Periksa layar komputer.", wait: "Terlalu banyak kode salah. Tunggu satu menit.", replaced: "HP lain sudah mengambil alih.", gone: "Permainan di komputer ditutup atau sambungan putus." };
+
+let socket, code = "", drop = null, retries = 0;
+let mode = "menu", english = false;
+/** One entry per finger: the stick, or the camera with the button under it. */
+const fingers = new Map();
+let stick = [0, 0], running = false, held = new Set(), turnX = 0, turnY = 0, sent = "", sentAt = 0;
+
+function join() {
+  by("note").textContent = "Menyambung";
+  drop = null;
+  socket = new WebSocket(`${location.origin.replace(/^http/, "ws")}/pair?code=${code}`);
+  socket.onmessage = ({ data }) => {
+    if (data === "in") {
+      retries = 0;
+      show(true);
+    } else if (data === "shake") navigator.vibrate?.(70);
+    else if (data in SAYS) drop = data;
+    else {
+      const [next, language] = data.split(" ");
+      mode = next;
+      english = language === "en";
+      build();
+    }
+  };
+  socket.onclose = () => {
+    // The screen went dark or the Wi-Fi blinked: the room is still there, so knock again.
+    if (!drop && !by("pad").hidden && retries++ < 15) {
+      by("lost").hidden = false;
+      by("lost").textContent = english ? "Reconnecting" : "Menyambung lagi";
+      setTimeout(join, 1000);
+      return;
+    }
+    show(false);
+    by("note").textContent = SAYS[drop ?? "gone"];
+    by("code").value = "";
+  };
+}
+
+function show(playing) {
+  by("pair").hidden = playing;
+  by("pad").hidden = !playing;
+  by("lost").hidden = true;
+  if (!playing) return;
+  document.activeElement.blur();
+  build();
+  navigator.wakeLock?.request("screen").catch(() => {});
+}
+
+function build() {
+  fingers.clear();
+  held.clear();
+  stick = [0, 0];
+  running = false;
+  place();
+  const { top, arc } = PADS[mode];
+  by("top").replaceChildren(...top.map(face));
+  by("arc").replaceChildren(...arc.map(face));
+  by("stick").hidden = mode === "menu" || mode === "story";
+}
+
+function face([bit, id, en, key, right, bottom, size, kind]) {
+  const button = document.createElement("button");
+  button.append(english ? en : id);
+  if (key) {
+    const hint = document.createElement("small");
+    hint.textContent = english && key === "Spasi" ? "Space" : key;
+    button.append(hint);
+  }
+  button.dataset.bit = bit;
+  if (kind) button.dataset.kind = kind;
+  button.classList.toggle("main", kind === "main");
+  if (size) Object.assign(button.style, { width: `${size}vmin`, height: `${size}vmin`, [right < 0 ? "left" : "right"]: `${Math.abs(right) - size / 2}vmin`, bottom: `${bottom - size / 2}vmin` });
+  return button;
+}
+
+/** Where a finger is in the pad's own frame, which is turned when the phone is upright. */
+const upright = matchMedia("(orientation: portrait)");
+const spot = event => upright.matches ? [event.clientY, innerWidth - event.clientX] : [event.clientX, event.clientY];
+
+function place(at) {
+  const [base, knob] = [by("stick"), by("knob")];
+  if (at) Object.assign(base.style, { left: `${at[0]}px`, top: `${at[1]}px`, bottom: "auto" });
+  else base.removeAttribute("style");
+  const reach = Math.min(innerWidth, innerHeight) * 0.17;
+  knob.style.transform = `translate(${stick[0] * reach}px, ${-stick[1] * reach}px)`;
+  base.classList.toggle("run", running);
+}
+
+by("pad").addEventListener("pointerdown", event => {
+  event.preventDefault();
+  by("pad").setPointerCapture(event.pointerId);
+  const at = spot(event), button = event.target.closest("button");
+  const wide = Math.max(innerWidth, innerHeight);
+  if (!button && at[0] < wide * 0.42) {
+    if (by("stick").hidden || [...fingers.values()].some(f => f.base)) return;
+    fingers.set(event.pointerId, { base: at });
+    place(at);
+    return;
+  }
+  const finger = { last: at };
+  fingers.set(event.pointerId, finger);
+  if (!button) return;
+  navigator.vibrate?.(8);
+  const bit = +button.dataset.bit;
+  if (button.dataset.kind === "hold") {
+    if (button.classList.toggle("on")) held.add(bit);
+    else held.delete(bit);
+  } else {
+    held.add(bit);
+    button.classList.add("down");
+    Object.assign(finger, { button, bit, since: performance.now() });
+  }
+  send();
+});
+
+by("pad").addEventListener("pointermove", event => {
+  const finger = fingers.get(event.pointerId);
+  if (!finger) return;
+  const at = spot(event), short = Math.min(innerWidth, innerHeight);
+  if (finger.base) {
+    const x = at[0] - finger.base[0], y = finger.base[1] - at[1], far = Math.hypot(x, y), reach = short * 0.17;
+    const pull = Math.min(far / reach, 1);
+    stick = far > reach * 0.12 ? [x / far * pull, y / far * pull] : [0, 0];
+    running = far > reach * 1.25;
+    place(finger.base);
+  } else {
+    // A drag across the short side turns the camera 130 degrees, on any screen.
+    turnX += (at[0] - finger.last[0]) / short * 130;
+    turnY += (finger.last[1] - at[1]) / short * 130;
+    finger.last = at;
+  }
+});
+
+function lift(event) {
+  const finger = fingers.get(event.pointerId);
+  if (!finger) return;
+  fingers.delete(event.pointerId);
+  if (finger.base) {
+    stick = [0, 0];
+    running = false;
+    place();
+  } else if (finger.button) {
+    // The game reads its buttons once a frame, so a quick tap stays down long enough to be seen.
+    setTimeout(() => {
+      if ([...fingers.values()].some(f => f.bit === finger.bit)) return;
+      finger.button.classList.remove("down");
+      if (finger.button.isConnected) held.delete(finger.bit);
+    }, Math.max(0, 80 - (performance.now() - finger.since)));
+  }
+}
+by("pad").addEventListener("pointerup", lift);
+by("pad").addEventListener("pointercancel", lift);
+
+/** At most once a frame, when something changed, and once a second as a sign of life. */
+function send() {
+  if (socket?.readyState !== 1 || by("pad").hidden) return;
+  let mask = running ? 1 << RUN : 0;
+  for (const bit of held) mask |= 1 << bit;
+  const state = `${stick[0].toFixed(3)} ${stick[1].toFixed(3)} ${mask}`, now = performance.now();
+  if (state === sent && !turnX && !turnY && now - sentAt < 1000) return;
+  socket.send(`${state} ${turnX.toFixed(3)} ${turnY.toFixed(3)}`);
+  [sent, sentAt, turnX, turnY] = [state, now, 0, 0];
+}
+(function beat() {
+  send();
+  requestAnimationFrame(beat);
+})();
+
+by("pair").addEventListener("submit", event => event.preventDefault());
+by("code").addEventListener("input", () => {
+  by("code").value = by("code").value.replace(/\D/g, "");
+  enter(by("code").value);
+});
+function enter(typed) {
+  if (typed.length !== 4) return;
+  code = typed;
+  join();
+}
+// The QR code on the computer's screen carries the code in the address.
+enter(new URLSearchParams(location.search).get("code") ?? "");
+document.addEventListener("contextmenu", event => event.preventDefault());
+// Safari on the iPhone zooms and scrolls on its own unless every touch on the pad is cancelled.
+by("pad").addEventListener("touchstart", event => event.preventDefault(), { passive: false });
+</script>
+</body>
+</html>

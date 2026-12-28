@@ -1,0 +1,18 @@
+{
+ "materials": [
+  {
+   "name": "Busur__English_Long_Bow",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Busur_00c.jpg",
+   "normal": "Busur_01n.jpg",
+   "metallic": 0,
+   "smoothness": 0.2,
+   "mode": "opaque"
+  }
+ ]
+}

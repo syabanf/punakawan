@@ -1,0 +1,88 @@
+{
+ "materials": [
+  {
+   "name": "Balai__marble31",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Balai_00c.jpg",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.167,
+   "mode": "opaque"
+  },
+  {
+   "name": "Balai__planks210",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Balai_01c.jpg",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "mode": "opaque"
+  },
+  {
+   "name": "Balai__brick16",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Balai_02c.jpg",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "mode": "opaque"
+  },
+  {
+   "name": "Balai__roof11",
+   "color": [
+    0.525,
+    0.525,
+    0.525,
+    1.0
+   ],
+   "map": "Balai_03c.jpg",
+   "normal": "",
+   "metallic": 0.405,
+   "smoothness": 0.0,
+   "mode": "opaque"
+  },
+  {
+   "name": "Balai__wood12",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Balai_04c.jpg",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.035,
+   "mode": "opaque"
+  },
+  {
+   "name": "Balai__standard",
+   "color": [
+    0.502,
+    0.502,
+    0.502,
+    1.0
+   ],
+   "map": "",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.106,
+   "mode": "opaque"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "materials": [
+  {
+   "name": "Palem2__Palem1__1212_mat",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Palem2_00c.jpg",
+   "normal": "",
+   "metallic": 0,
+   "smoothness": 0.2,
+   "mode": "opaque"
+  }
+ ]
+}

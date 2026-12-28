@@ -1,0 +1,32 @@
+{
+ "materials": [
+  {
+   "name": "Maung__Tiger_Default",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Maung_00c.jpg",
+   "normal": "",
+   "metallic": 0,
+   "smoothness": 0.2,
+   "mode": "opaque"
+  },
+  {
+   "name": "Maung__Mouth_mat",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Maung_01c.jpg",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "mode": "opaque"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "materials": [
+  {
+   "name": "Kalong__FruitBat_Mat",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Kalong_00c.jpg",
+   "normal": "",
+   "metallic": 0,
+   "smoothness": 0.2,
+   "mode": "opaque"
+  }
+ ]
+}

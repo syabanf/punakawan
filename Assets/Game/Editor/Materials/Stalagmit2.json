@@ -1,0 +1,18 @@
+{
+ "materials": [
+  {
+   "name": "Stalagmit2__Capsule_64_001",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Stalagmit2_00c.jpg",
+   "normal": "Stalagmit2_01n.jpg",
+   "metallic": 0,
+   "smoothness": 0.2,
+   "mode": "opaque"
+  }
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "materials": [
+  {
+   "name": "Kubo__plank",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Kubo_00c.jpg",
+   "normal": "Kubo_01n.jpg",
+   "metallic": 0,
+   "smoothness": 0.2,
+   "mode": "opaque"
+  },
+  {
+   "name": "Kubo__timber",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Kubo_02c.jpg",
+   "normal": "Kubo_03n.jpg",
+   "metallic": 0,
+   "smoothness": 0.2,
+   "mode": "opaque"
+  },
+  {
+   "name": "Kubo__bamboo",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Kubo_04c.jpg",
+   "normal": "Kubo_05n.jpg",
+   "metallic": 0,
+   "smoothness": 0.2,
+   "mode": "opaque"
+  },
+  {
+   "name": "Kubo__sawali",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Kubo_06c.jpg",
+   "normal": "Kubo_07n.jpg",
+   "metallic": 0,
+   "smoothness": 0.2,
+   "mode": "opaque"
+  },
+  {
+   "name": "Kubo__thatch_edge",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Kubo_08c.png",
+   "normal": "Kubo_09n.jpg",
+   "metallic": 0,
+   "smoothness": 0.2,
+   "mode": "cutout"
+  },
+  {
+   "name": "Kubo__thatch",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Kubo_10c.jpg",
+   "normal": "Kubo_11n.jpg",
+   "metallic": 0,
+   "smoothness": 0.2,
+   "mode": "opaque"
+  }
+ ]
+}

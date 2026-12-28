@@ -1,0 +1,18 @@
+{
+ "materials": [
+  {
+   "name": "Meri__Female_Mallard___Material",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Meri_00c.jpg",
+   "normal": "",
+   "metallic": 0.133,
+   "smoothness": 0.502,
+   "mode": "opaque"
+  }
+ ]
+}

@@ -1,0 +1,242 @@
+{
+ "materials": [
+  {
+   "name": "Raka__KulitGolek",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Raka_00c.jpg",
+   "normal": "Raka_01n.jpg",
+   "metallic": 0.0,
+   "smoothness": 0.4,
+   "mode": "opaque"
+  },
+  {
+   "name": "Raka__KainLinen",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Raka_02c.jpg",
+   "normal": "Raka_03n.jpg",
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "mode": "opaque"
+  },
+  {
+   "name": "Raka__KainTepi",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Raka_04c.jpg",
+   "normal": "Raka_05n.jpg",
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "mode": "opaque"
+  },
+  {
+   "name": "Raka__KainLereng",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Raka_06c.jpg",
+   "normal": "Raka_03n.jpg",
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "mode": "opaque"
+  },
+  {
+   "name": "Raka__KainSutra",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Raka_07c.jpg",
+   "normal": "Raka_05n.jpg",
+   "metallic": 0.0,
+   "smoothness": 0.45,
+   "mode": "opaque"
+  },
+  {
+   "name": "Raka__Emas",
+   "color": [
+    0.83,
+    0.58,
+    0.22,
+    1.0
+   ],
+   "map": "",
+   "normal": "",
+   "metallic": 0.8,
+   "smoothness": 0.68,
+   "mode": "opaque"
+  },
+  {
+   "name": "Raka__7mat",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Raka_08c.jpg",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.07,
+   "mode": "opaque"
+  },
+  {
+   "name": "Raka__KainPutih",
+   "color": [
+    0.72,
+    0.66,
+    0.54,
+    1.0
+   ],
+   "map": "",
+   "normal": "Raka_03n.jpg",
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "mode": "opaque"
+  },
+  {
+   "name": "Raka__keris_barumat",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Raka_09c.jpg",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.07,
+   "mode": "opaque"
+  },
+  {
+   "name": "Raka__Wilahan1mat",
+   "color": [
+    0.584,
+    0.584,
+    0.584,
+    1.0
+   ],
+   "map": "",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.07,
+   "mode": "opaque"
+  },
+  {
+   "name": "Raka__RangkaKerisAntik3mat",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Raka_10c.jpg",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.07,
+   "mode": "opaque"
+  },
+  {
+   "name": "Raka__WayangPita",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Raka_11c.jpg",
+   "normal": "Raka_12n.jpg",
+   "metallic": 0.75,
+   "smoothness": 0.64,
+   "mode": "opaque"
+  },
+  {
+   "name": "Raka__WayangDada",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Raka_13c.jpg",
+   "normal": "Raka_14n.jpg",
+   "metallic": 0.75,
+   "smoothness": 0.64,
+   "mode": "opaque"
+  },
+  {
+   "name": "Raka__WayangPraba",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Raka_15c.jpg",
+   "normal": "Raka_16n.jpg",
+   "metallic": 0.75,
+   "smoothness": 0.64,
+   "mode": "opaque"
+  },
+  {
+   "name": "Raka__WayangPundak",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Raka_17c.jpg",
+   "normal": "Raka_18n.jpg",
+   "metallic": 0.75,
+   "smoothness": 0.64,
+   "mode": "opaque"
+  },
+  {
+   "name": "Raka__GolekPetruk",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Raka_19c.jpg",
+   "normal": "Raka_20n.jpg",
+   "metallic": 0.0,
+   "smoothness": 0.4,
+   "mode": "opaque"
+  },
+  {
+   "name": "Raka__GolekRompi",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Raka_21c.jpg",
+   "normal": "Raka_22n.jpg",
+   "metallic": 0.0,
+   "smoothness": 0.58,
+   "mode": "opaque"
+  }
+ ]
+}

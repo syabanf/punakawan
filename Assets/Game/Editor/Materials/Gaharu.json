@@ -1,0 +1,74 @@
+{
+ "materials": [
+  {
+   "name": "Gaharu__Branches_11",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Gaharu_00c.jpg",
+   "normal": "Gaharu_01n.jpg",
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "mode": "opaque"
+  },
+  {
+   "name": "Gaharu__AgarwoodVines",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Gaharu_02c.jpg",
+   "normal": "Gaharu_03n.jpg",
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "mode": "opaque"
+  },
+  {
+   "name": "Gaharu__AgarwoodBark",
+   "color": [
+    0.78,
+    0.78,
+    0.78,
+    1.0
+   ],
+   "map": "Gaharu_04c.jpg",
+   "normal": "Gaharu_05n.jpg",
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "mode": "opaque"
+  },
+  {
+   "name": "Gaharu__AgarwoodLeaf_2",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Gaharu_06c.png",
+   "normal": "Gaharu_07n.jpg",
+   "metallic": 0.0,
+   "smoothness": 0.2,
+   "mode": "cutout"
+  },
+  {
+   "name": "Gaharu__AgarwoodLeaf_1",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Gaharu_08c.png",
+   "normal": "Gaharu_09n.jpg",
+   "metallic": 0.0,
+   "smoothness": 0.2,
+   "mode": "cutout"
+  }
+ ]
+}

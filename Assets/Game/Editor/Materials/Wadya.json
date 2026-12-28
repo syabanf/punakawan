@@ -1,0 +1,172 @@
+{
+ "materials": [
+  {
+   "name": "Wadya__skin4mat",
+   "color": [
+    0.106,
+    0.028,
+    0.015,
+    1.0
+   ],
+   "map": "",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.07,
+   "mode": "opaque"
+  },
+  {
+   "name": "Wadya__M_0125_Plummat",
+   "color": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "map": "",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.07,
+   "mode": "opaque"
+  },
+  {
+   "name": "Wadya__78mat",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Wadya_00c.jpg",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.07,
+   "mode": "opaque"
+  },
+  {
+   "name": "Wadya__7mat",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Wadya_01c.jpg",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.07,
+   "mode": "opaque"
+  },
+  {
+   "name": "Wadya__fur2mat",
+   "color": [
+    0.157,
+    0.06,
+    0.025,
+    1.0
+   ],
+   "map": "",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.07,
+   "mode": "opaque"
+  },
+  {
+   "name": "Wadya__63mat",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Wadya_02c.jpg",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.07,
+   "mode": "opaque"
+  },
+  {
+   "name": "Wadya__keris_barumat",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Wadya_03c.jpg",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.07,
+   "mode": "opaque"
+  },
+  {
+   "name": "Wadya__Wilahan1mat",
+   "color": [
+    0.584,
+    0.584,
+    0.584,
+    1.0
+   ],
+   "map": "",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.07,
+   "mode": "opaque"
+  },
+  {
+   "name": "Wadya__RangkaKerisAntik3mat",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Wadya_04c.jpg",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.07,
+   "mode": "opaque"
+  },
+  {
+   "name": "Wadya__FrontColormat",
+   "color": [
+    0.101,
+    0.023,
+    0.125,
+    1.0
+   ],
+   "map": "",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.07,
+   "mode": "opaque"
+  },
+  {
+   "name": "Wadya__Head_Hair_Hair08mat",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Wadya_05c.jpg",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.07,
+   "mode": "opaque"
+  },
+  {
+   "name": "Wadya__2mat",
+   "color": [
+    0.2,
+    0.2,
+    0.2,
+    1.0
+   ],
+   "map": "",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.07,
+   "mode": "opaque"
+  }
+ ]
+}

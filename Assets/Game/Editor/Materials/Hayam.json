@@ -1,0 +1,18 @@
+{
+ "materials": [
+  {
+   "name": "Hayam__01___Default",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Hayam_00c.png",
+   "normal": "Hayam_01n.jpg",
+   "metallic": 0.014,
+   "smoothness": 0.518,
+   "mode": "cutout"
+  }
+ ]
+}

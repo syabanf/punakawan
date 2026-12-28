@@ -1,0 +1,18 @@
+{
+ "materials": [
+  {
+   "name": "Tebing2__coastal_cliff_02",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Tebing2_00c.jpg",
+   "normal": "Tebing2_01n.jpg",
+   "metallic": 0,
+   "smoothness": 0.2,
+   "mode": "opaque"
+  }
+ ]
+}

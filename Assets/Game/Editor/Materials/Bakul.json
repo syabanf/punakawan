@@ -1,0 +1,18 @@
+{
+ "materials": [
+  {
+   "name": "Bakul__wicker_basket_02",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Bakul_00c.jpg",
+   "normal": "Bakul_01n.jpg",
+   "metallic": 0.0,
+   "smoothness": 0.2,
+   "mode": "opaque"
+  }
+ ]
+}

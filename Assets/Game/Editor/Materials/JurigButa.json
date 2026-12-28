@@ -1,0 +1,32 @@
+{
+ "materials": [
+  {
+   "name": "JurigButa__KulitGolek",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "JurigButa_00c.jpg",
+   "normal": "JurigButa_01n.jpg",
+   "metallic": 0.0,
+   "smoothness": 0.4,
+   "mode": "opaque"
+  },
+  {
+   "name": "JurigButa__GolekKala",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "JurigButa_02c.jpg",
+   "normal": "JurigButa_03n.jpg",
+   "metallic": 0.0,
+   "smoothness": 0.4,
+   "mode": "opaque"
+  }
+ ]
+}

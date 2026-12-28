@@ -1,0 +1,18 @@
+{
+ "materials": [
+  {
+   "name": "Karang1__cliff02",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Karang1_00c.jpg",
+   "normal": "Karang1_01n.jpg",
+   "metallic": 0,
+   "smoothness": 0.2,
+   "mode": "opaque"
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "materials": [
+  {
+   "name": "Baruga__akb_cedar_spanish",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Baruga_00c.jpg",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.07,
+   "mode": "opaque"
+  },
+  {
+   "name": "Baruga__Wood_Fence",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Baruga_01c.jpg",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.07,
+   "mode": "opaque"
+  },
+  {
+   "name": "Baruga__Wood_Floor",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Baruga_02c.jpg",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.07,
+   "mode": "opaque"
+  },
+  {
+   "name": "Baruga__M_3_thatched_roof_texture_seamless",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Baruga_03c.jpg",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.07,
+   "mode": "opaque"
+  },
+  {
+   "name": "Baruga__FrontColor",
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "map": "",
+   "normal": "",
+   "metallic": 0.8,
+   "smoothness": 0.07,
+   "mode": "opaque"
+  },
+  {
+   "name": "Baruga__Wood_Cherry_Original_6",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Baruga_04c.jpg",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "mode": "opaque"
+  },
+  {
+   "name": "Baruga__Color_M07",
+   "color": [
+    0.227,
+    0.227,
+    0.227,
+    1.0
+   ],
+   "map": "",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.07,
+   "mode": "opaque"
+  }
+ ]
+}

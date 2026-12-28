@@ -1,0 +1,18 @@
+{
+ "materials": [
+  {
+   "name": "Gabus__Material",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Gabus_00c.jpg",
+   "normal": "",
+   "metallic": 0,
+   "smoothness": 0.2,
+   "mode": "opaque"
+  }
+ ]
+}

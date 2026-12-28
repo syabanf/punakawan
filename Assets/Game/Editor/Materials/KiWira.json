@@ -1,0 +1,214 @@
+{
+ "materials": [
+  {
+   "name": "KiWira__skin4mat",
+   "color": [
+    0.148,
+    0.038,
+    0.021,
+    1.0
+   ],
+   "map": "",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.07,
+   "mode": "opaque"
+  },
+  {
+   "name": "KiWira__M_0125_Plummat",
+   "color": [
+    0.592,
+    0.56,
+    0.488,
+    1.0
+   ],
+   "map": "",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.07,
+   "mode": "opaque"
+  },
+  {
+   "name": "KiWira__78mat",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "KiWira_00c.jpg",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.07,
+   "mode": "opaque"
+  },
+  {
+   "name": "KiWira__7mat",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "KiWira_01c.jpg",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.07,
+   "mode": "opaque"
+  },
+  {
+   "name": "KiWira__fur2mat",
+   "color": [
+    0.212,
+    0.082,
+    0.034,
+    1.0
+   ],
+   "map": "",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.07,
+   "mode": "opaque"
+  },
+  {
+   "name": "KiWira__keris_barumat",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "KiWira_02c.jpg",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.07,
+   "mode": "opaque"
+  },
+  {
+   "name": "KiWira__Wilahan1mat",
+   "color": [
+    0.584,
+    0.584,
+    0.584,
+    1.0
+   ],
+   "map": "",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.07,
+   "mode": "opaque"
+  },
+  {
+   "name": "KiWira__RangkaKerisAntik3mat",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "KiWira_03c.jpg",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.07,
+   "mode": "opaque"
+  },
+  {
+   "name": "KiWira__pngtree_liquid_gold_with_rough_surface_texture_png_image_1087837_jpgmat",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "KiWira_04c.jpg",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.07,
+   "mode": "opaque"
+  },
+  {
+   "name": "KiWira__66mat",
+   "color": [
+    0.608,
+    0.459,
+    0.169,
+    1.0
+   ],
+   "map": "",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.07,
+   "mode": "opaque"
+  },
+  {
+   "name": "KiWira__65mat",
+   "color": [
+    0.729,
+    0.549,
+    0.204,
+    1.0
+   ],
+   "map": "",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.07,
+   "mode": "opaque"
+  },
+  {
+   "name": "KiWira__FrontColormat",
+   "color": [
+    0.82,
+    0.752,
+    0.612,
+    1.0
+   ],
+   "map": "",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.07,
+   "mode": "opaque"
+  },
+  {
+   "name": "KiWira__Head_Hair_Hair08mat",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "KiWira_05c.jpg",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.07,
+   "mode": "opaque"
+  },
+  {
+   "name": "KiWira__2mat",
+   "color": [
+    0.2,
+    0.2,
+    0.2,
+    1.0
+   ],
+   "map": "",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.07,
+   "mode": "opaque"
+  },
+  {
+   "name": "KiWira__KainPanjang",
+   "color": [
+    0.782,
+    0.701,
+    0.53,
+    1.0
+   ],
+   "map": "",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "mode": "opaque"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "materials": [
+  {
+   "name": "Lembang__m_plant_cattail_top",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Lembang_00c.jpg",
+   "normal": "Lembang_01n.jpg",
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "mode": "opaque"
+  },
+  {
+   "name": "Lembang__m_plant_cattail",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Lembang_02c.jpg",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.7,
+   "mode": "opaque"
+  }
+ ]
+}

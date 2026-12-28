@@ -1,0 +1,18 @@
+{
+ "materials": [
+  {
+   "name": "KartuPisang__Kartu",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "KartuPisang_00c.png",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "mode": "cutout"
+  }
+ ]
+}

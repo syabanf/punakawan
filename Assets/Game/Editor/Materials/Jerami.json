@@ -1,0 +1,60 @@
+{
+ "materials": [
+  {
+   "name": "Jerami__Hay_2_3",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Jerami_00c.jpg",
+   "normal": "Jerami_01n.jpg",
+   "metallic": 0,
+   "smoothness": 0.2,
+   "mode": "opaque"
+  },
+  {
+   "name": "Jerami__Wood_cart_2_3",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Jerami_02c.jpg",
+   "normal": "Jerami_03n.jpg",
+   "metallic": 0,
+   "smoothness": 0.2,
+   "mode": "opaque"
+  },
+  {
+   "name": "Jerami__Rope_2_3",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Jerami_04c.jpg",
+   "normal": "Jerami_05n.jpg",
+   "metallic": 0,
+   "smoothness": 0.2,
+   "mode": "opaque"
+  },
+  {
+   "name": "Jerami__Metal_wheel_2_3",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Jerami_06c.jpg",
+   "normal": "Jerami_07n.jpg",
+   "metallic": 0,
+   "smoothness": 0.2,
+   "mode": "opaque"
+  }
+ ]
+}

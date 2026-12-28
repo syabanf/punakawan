@@ -1,0 +1,18 @@
+{
+ "materials": [
+  {
+   "name": "GatotKaca__GolekGatot",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "GatotKaca_00c.jpg",
+   "normal": "GatotKaca_01n.jpg",
+   "metallic": 0.0,
+   "smoothness": 0.4,
+   "mode": "opaque"
+  }
+ ]
+}

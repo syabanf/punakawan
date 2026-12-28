@@ -1,0 +1,18 @@
+{
+ "materials": [
+  {
+   "name": "Bumbung__Quiver",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Bumbung_00c.jpg",
+   "normal": "Bumbung_01n.jpg",
+   "metallic": 0,
+   "smoothness": 0.2,
+   "mode": "opaque"
+  }
+ ]
+}

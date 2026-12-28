@@ -1,0 +1,18 @@
+{
+ "materials": [
+  {
+   "name": "Jukut__Jukut",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Jukut_00c.png",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.2,
+   "mode": "cutout"
+  }
+ ]
+}

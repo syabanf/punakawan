@@ -1,0 +1,32 @@
+{
+ "materials": [
+  {
+   "name": "JurigKabut__KulitGolek",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "JurigKabut_00c.jpg",
+   "normal": "JurigKabut_01n.jpg",
+   "metallic": 0.0,
+   "smoothness": 0.4,
+   "mode": "opaque"
+  },
+  {
+   "name": "JurigKabut__GolekHanoman",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "JurigKabut_02c.jpg",
+   "normal": "JurigKabut_03n.jpg",
+   "metallic": 0.0,
+   "smoothness": 0.4,
+   "mode": "opaque"
+  }
+ ]
+}

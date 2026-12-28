@@ -1,0 +1,18 @@
+{
+ "materials": [
+  {
+   "name": "Pisang__banana_leef",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Pisang_00c.jpg",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.2,
+   "mode": "opaque"
+  }
+ ]
+}

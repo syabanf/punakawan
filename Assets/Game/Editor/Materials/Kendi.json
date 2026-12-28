@@ -1,0 +1,18 @@
+{
+ "materials": [
+  {
+   "name": "Kendi__initialShadingGroup",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Kendi_00c.jpg",
+   "normal": "Kendi_01n.jpg",
+   "metallic": 0,
+   "smoothness": 0.2,
+   "mode": "opaque"
+  }
+ ]
+}

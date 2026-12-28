@@ -1,0 +1,46 @@
+{
+ "materials": [
+  {
+   "name": "Toya__lambert3",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Toya_00c.jpg",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.4,
+   "mode": "opaque"
+  },
+  {
+   "name": "Toya__lambert2",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "map": "Toya_01c.jpg",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.4,
+   "mode": "opaque"
+  },
+  {
+   "name": "Toya__01___Default",
+   "color": [
+    0.8,
+    0.8,
+    0.8,
+    1.0
+   ],
+   "map": "",
+   "normal": "",
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "mode": "opaque"
+  }
+ ]
+}
