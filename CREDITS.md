@@ -74,10 +74,7 @@ Hampir semua bangunan, tokoh, hewan, dan tumbuhan di permainan ini berasal dari 
 | Jurig Buta | [Kala](https://sketchfab.com/3d-models/d04fabf11d6841a7a9505c925e8ec642) | pixforge.id |
 | Jurig Kabut dan kesatria kabut hitam | [Hanoman](https://sketchfab.com/3d-models/b2d359f39d4f47dfa0847b103d21dfdd) | pixforge.id |
 | Kesatria kabut merah | [Gatot Kaca - Nusantara](https://sketchfab.com/3d-models/46003d4378b3446888d9a7157686c986) | meydhimeydhi |
-
-## Model Sketchfab, lisensi Free Standard
-
-- Naga Segara Kidul: kepala dan sisiknya dari [Chinese Dragon - Lunapark](https://sketchfab.com/3d-models/994e4c591502490199ca0462d4b8bbd9) karya Vetech82. Badannya disusun ulang di `BlenderSource/naga.py`. Lisensi ini mengizinkan pemakaian di dalam permainan, tetapi berkas modelnya tidak boleh dibagikan terpisah.
+| Naga Segara Kidul | [Eastern Dragon](https://sketchfab.com/3d-models/1e776a08edf8406386d9e4da86aa717f) | Chenchanchong |
 
 ## Lisensi CC0
 

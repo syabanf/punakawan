@@ -132,9 +132,6 @@ Beberapa model memakai bentuk pengganti: rumah panggung dari Filipina, joglo Jaw
 
 Proyek memakai Unity 6000.7.0f1 dengan modul Web dan Blender 5.3. Di Unity, jalankan menu `Akik` berurutan: `1 Rebuild assets`, `2 Rebuild world`, `3 Build for the web`. Skrip di `BlenderSource` mengolah model unduhan menjadi FBX di `Assets/Game/Models`. Berkas unduhan aslinya tidak disimpan di proyek ini.
 
-Repositori ini tidak memuat dua hal:
-
-- `Build/Web`, hasil build sekitar 73 MB. Buat dengan menu `Akik/3 Build for the web` sebelum menjalankan `serve_web.py`.
-- Model Naga Segara Kidul (`NagaKepala.fbx`, `NagaRuas.fbx`, dan enam teksturnya). Lisensinya melarang berkas model dibagikan terpisah. Unduh [Chinese Dragon - Lunapark](https://sketchfab.com/3d-models/994e4c591502490199ca0462d4b8bbd9), lalu olah dengan `BlenderSource/naga.py`. Tanpa berkas itu naga di akhir Sukma Akik tidak tampil.
+Repositori ini tidak memuat `Build/Web`, hasil build sekitar 73 MB. Buat dengan menu `Akik/3 Build for the web` sebelum menjalankan `serve_web.py`.
 
 Bot penguji memainkan cerita dari langkah mana pun lewat `Akik.EditorTools.PlayThrough.Begin(langkah)` saat Play mode, dan mencatat hasilnya di `Logs/playthrough.txt`. `PlayThrough.BeginWild()` menguji kelima titik memancing dan keempat jenis buruan. `PlayThrough.BeginSiege()` memainkan mode Sukma Akik sampai menang atau kalah.

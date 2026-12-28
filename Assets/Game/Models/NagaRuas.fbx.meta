@@ -47,13 +47,13 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: NagaRuas__M_fur01
-    second: {fileID: 2100000, guid: fe94f059c57074ce287a03ed79989823, type: 2}
+      name: NagaRuas__BackSpikes_001
+    second: {fileID: 2100000, guid: 77592019611824e31b5750fb81bd7873, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: NagaRuas__M_fur02
-    second: {fileID: 2100000, guid: f07f6a181f582489a882980433ac2703, type: 2}
+      name: NagaRuas__Skin_002
+    second: {fileID: 2100000, guid: 3f475cbca922841e68dd610a3498cfc7, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule

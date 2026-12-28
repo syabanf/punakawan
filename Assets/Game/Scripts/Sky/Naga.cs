@@ -77,7 +77,7 @@ namespace Akik
             if (bright != Flashing)
             {
                 bright = Flashing;
-                lit.SetColor(BaseColor, Color.white * 2.6f);
+                lit.SetColor(BaseColor, Color.white * 1.5f);
                 foreach (var skin in skins) skin.SetPropertyBlock(bright ? lit : null);
             }
             Follow();

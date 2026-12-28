@@ -47,13 +47,33 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: NagaKepala__Head
-    second: {fileID: 2100000, guid: 49925def2607e4752b8d9814bc75ad5a, type: 2}
+      name: NagaKepala__EyeWhite
+    second: {fileID: 2100000, guid: 7aaf41006b36e46419b2f4ca3ee7c137, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: NagaKepala__Makuta
-    second: {fileID: 2100000, guid: 102f1d5c5f4a84e568c24e7ce0424366, type: 2}
+      name: NagaKepala__Horns
+    second: {fileID: 2100000, guid: 68eb4fe1b06b048fcbd30568cb9dad0a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NagaKepala__Iris
+    second: {fileID: 2100000, guid: bc966b0ff918e4298bdca44ea1271707, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NagaKepala__Mane
+    second: {fileID: 2100000, guid: ac2be1372e4414e59b56533b9377fb6d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NagaKepala__Pupil
+    second: {fileID: 2100000, guid: 78a6a507d10404d998ec839a63fa7bff, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NagaKepala__Skin_001
+    second: {fileID: 2100000, guid: a291ffce3a0644d0e85d3ef3c21475d1, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule

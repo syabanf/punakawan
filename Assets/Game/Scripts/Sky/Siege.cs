@@ -336,6 +336,8 @@ namespace Akik
                 var near = Inside(player + Quaternion.Euler(0, Random.Range(0, 360), 0) * Vector3.forward * Random.Range(18f, 40f));
                 near.y = 0;
                 if (!NavMesh.SamplePosition(near, out var hit, 12, NavMesh.AllAreas)) continue;
+                // The floor inside the city wall is walkable too, but no beam reaches an enemy in there.
+                if (Physics.CheckCapsule(hit.position + Vector3.up * 0.7f, hit.position + Vector3.up * 1.6f, 0.4f, Layers.World)) continue;
                 var enemy = Instantiate(GameAssets.Prefab(prefab), hit.position, Quaternion.identity).GetComponent<Enemy>();
                 Vfx.Fog(hit.position + Vector3.up, Palette.Kabut);
                 enemy.Notice();
