@@ -1,4 +1,4 @@
-// Air over the finished picture: mist that lies in low ground, light scattered around the sun, and shafts cut by the shadow map.
+// Air over the finished picture: haze that turns distance blue, mist that lies in low ground, light scattered around the sun, and shafts cut by the shadow map.
 Shader "Akik/Udara"
 {
     SubShader
@@ -17,10 +17,8 @@ Shader "Akik/Udara"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareDepthTexture.hlsl"
             #include "Packages/com.unity.render-pipelines.core/Runtime/Utilities/Blit.hlsl"
-            #include "Langit.hlsl"
-            // x: mist density at the ground, y: strength of the shafts. Set by WorldMemory.
-            float4 _Udara;
-
+            #include "Derau.hlsl"
+            #include "Atmosfer.hlsl"
             half4 frag(Varyings i) : SV_Target
             {
                 float depth = SampleSceneDepth(i.texcoord);
@@ -43,7 +41,9 @@ Shader "Akik/Udara"
                 float drift = 0.7 + 0.6 * Noise(middle.xz * 0.06 + _Time.y * float2(0.12, 0.05));
                 half mist = 1 - exp(-_Udara.x * drift * exp(-max(eye.y, 0) * fall) * max(path - 5, 0));
                 mist = min(mist, 0.85);
-                half3 colour = (unity_FogColor.rgb + sun.color * pow(toward, 4) * 0.35) * mist;
+                half4 air = depth == UNITY_RAW_FAR_CLIP_VALUE ? half4(0, 0, 0, 0) : Hawa(eye, d, reach);
+                half3 vapour = lerp(Langit(normalize(float3(d.x, 0.12, d.z))), _Hawa.rgb, _Hawa.a);
+                half3 colour = air.rgb * (1 - mist) + (vapour + sun.color * (pow(toward, 8) * 0.15 * (1 - _Hawa.a))) * mist;
 
                 #if defined(_MAIN_LIGHT_SHADOWS) || defined(_MAIN_LIGHT_SHADOWS_CASCADE)
                 const int steps = 9;
@@ -52,10 +52,10 @@ Shader "Akik/Udara"
                 for (int k = 0; k < steps; k++, along += stride)
                     open += MainLightRealtimeShadow(TransformWorldToShadowCoord(eye + d * along));
                 // Seen towards the sun, dust lights up.
-                half phase = 0.12 + 0.88 * pow(toward, 3);
+                half phase = 0.1 + 0.9 * pow(toward, 6);
                 colour += sun.color * (_Udara.y * phase * open / steps * far / 42);
                 #endif
-                return half4(colour, mist);
+                return half4(colour, 1 - (1 - air.a) * (1 - mist));
             }
             ENDHLSL
         }

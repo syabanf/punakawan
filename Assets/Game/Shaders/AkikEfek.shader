@@ -23,7 +23,8 @@ Shader "Akik/Efek"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareDepthTexture.hlsl"
-            #include "Langit.hlsl"
+            #include "Derau.hlsl"
+            #include "Atmosfer.hlsl"
             CBUFFER_START(UnityPerMaterial)
                 float _Boost, _Shape, _Soft;
             CBUFFER_END
@@ -46,12 +47,14 @@ Shader "Akik/Efek"
                 float r = length(p);
                 float gap = LinearEyeDepth(SampleSceneDepth(GetNormalizedScreenSpaceUV(i.positionCS)), _ZBufferParams) - i.positionCS.w;
                 half near = saturate(gap / _Soft) * saturate((i.positionCS.w - 0.25) * 2);
-                half3 air = exp(-i.positionCS.w * i.positionCS.w * unity_FogParams.y * unity_FogParams.y);
+                float3 ray = i.world - _WorldSpaceCameraPos;
+                half4 air = Hawa(_WorldSpaceCameraPos, normalize(ray), length(ray));
+                half open = 1 - air.a;
                 Light sun = GetMainLight();
                 if (_Shape < 0.5)
                 {
                     half core = pow(saturate(1 - r), 3) + 2 * pow(saturate(1 - r * 2.2), 2);
-                    return half4(i.colour.rgb * (core * i.colour.a * _Boost * near) * air, 0);
+                    return half4(i.colour.rgb * (core * i.colour.a * _Boost * near * open), 0);
                 }
                 if (_Shape < 1.5)
                 {
@@ -60,7 +63,7 @@ Shader "Akik/Efek"
                     half body = saturate(1 - r) * smoothstep(1 - i.colour.a, 1.35 - i.colour.a, cloud + (1 - r) * 0.55);
                     half3 lit = i.colour.rgb * (SampleSH(half3(p.x * 0.4, 1, 0)) + sun.color * (0.22 + 0.3 * saturate(p.y + cloud - 0.4))) * _Boost;
                     half a = saturate(body * 1.4) * near * min(1, i.colour.a * 2);
-                    return half4(lerp(unity_FogColor.rgb, lit, air) * a, a);
+                    return half4((lit * open + air.rgb) * a, a);
                 }
                 if (_Shape < 2.5)
                 {
@@ -72,7 +75,7 @@ Shader "Akik/Efek"
                 float beat = sin(_Time.y * 9 + i.colour.g * 60) * 0.55 + 0.1;
                 float reach = abs(p.x), curve = abs(p.y - beat * reach * (1.3 - reach * 0.5));
                 half wing = step(curve, 0.11 * (1 - reach)) * step(reach, 0.95);
-                half a = wing * i.colour.a * air.x;
+                half a = wing * i.colour.a * open;
                 return half4(half3(0.05, 0.05, 0.06) * a, a);
             }
             ENDHLSL

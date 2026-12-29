@@ -22,14 +22,9 @@ Material:
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
-    m_TexEnvs:
-    - _MainTex:
-        m_Texture: {fileID: 2800000, guid: e822f1a09d4f848a4b6faf2c1235a01e, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
+    m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _Rotation: 106.759766
     - _Shore: -345
     m_Colors:
     - _Deep: {r: 0.02, g: 0.089999996, b: 0.12999997, a: 1}

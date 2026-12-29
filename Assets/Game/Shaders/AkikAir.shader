@@ -1,10 +1,8 @@
-// Still water: drifting ripples that mirror the photographed sky, a dark mirrored tree line, a sun path, and a shore that turns clear and foams.
+// Still water: drifting ripples that mirror the sky and its clouds, a dark mirrored tree line, a sun path, and a shore that turns clear and foams.
 Shader "Akik/Air"
 {
     Properties
     {
-        [NoScaleOffset] _MainTex ("Sky", 2D) = "grey" {}
-        _Rotation ("Sky rotation", Float) = 0
         _Deep ("Deep", Color) = (0.05, 0.13, 0.11, 1)
         _Shallow ("Shallow", Color) = (0.2, 0.3, 0.2, 1)
         _Trees ("Mirrored tree line", Color) = (0.06, 0.09, 0.05, 1)
@@ -21,28 +19,24 @@ Shader "Akik/Air"
             HLSLPROGRAM
             #pragma vertex vert
             #pragma fragment frag
-            #pragma multi_compile_fog
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareDepthTexture.hlsl"
-            #include "Langit.hlsl"
+            #include "Derau.hlsl"
+            #include "Atmosfer.hlsl"
             CBUFFER_START(UnityPerMaterial)
                 half4 _Deep, _Shallow, _Trees;
-                float _Rotation;
                 half _Ripple;
             CBUFFER_END
 
-            half _Mendung; // set by Cuaca
-
-            struct Varyings { float4 positionCS : SV_POSITION; float3 world : TEXCOORD0; half fog : TEXCOORD1; };
+            struct Varyings { float4 positionCS : SV_POSITION; float3 world : TEXCOORD0; };
 
             Varyings vert(float4 positionOS : POSITION)
             {
                 Varyings o;
                 o.world = TransformObjectToWorld(positionOS.xyz);
                 o.positionCS = TransformWorldToHClip(o.world);
-                o.fog = ComputeFogFactor(o.positionCS.z);
                 return o;
             }
 
@@ -68,9 +62,9 @@ Shader "Akik/Air"
                 half3 mirror = reflect(-view, n);
                 mirror.y = abs(mirror.y);
                 half fresnel = 0.03 + 0.97 * pow(1 - saturate(dot(n, view)), 5);
-                half3 sky = lerp(min(Photograph(mirror, _Rotation, 2), 3) * 0.85, unity_FogColor.rgb * 0.8, _Mendung * 0.85);
+                half3 sky = min(LangitBerawan(mirror), 3) * 0.9;
                 half trees = 1 - smoothstep(0.1, 0.3, mirror.y + (Noise(p * 0.3) - 0.5) * 0.16);
-                sky = lerp(sky, _Trees.rgb + unity_FogColor.rgb * 0.22, trees * 0.85);
+                sky = lerp(sky, _Trees.rgb + Langit(half3(0, 1, 0)) * 0.22, trees * 0.85);
                 Light sun = GetMainLight(TransformWorldToShadowCoord(i.world));
                 half light = 0.35 + 0.65 * sun.shadowAttenuation;
                 half3 glint = sun.color * pow(saturate(dot(mirror, sun.direction)), 340) * 6 * sun.shadowAttenuation;
@@ -80,7 +74,7 @@ Shader "Akik/Air"
                 half foam = smoothstep(0.16, 0.02, under + (middle - 0.5) * 0.14) * smoothstep(0.42, 0.62, Noise(p * 3.1 + _Time.y * 0.3));
                 colour = lerp(colour, sun.color * light * 0.7, foam * 0.55);
                 half alpha = saturate(max(max(murk, fresnel), foam)) * smoothstep(0, 0.05, under);
-                return half4(MixFog(colour, i.fog), alpha);
+                return half4(Berhawa(colour, i.world), alpha);
             }
             ENDHLSL
         }

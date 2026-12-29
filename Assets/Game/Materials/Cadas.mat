@@ -39,7 +39,7 @@ Material:
     m_Floats:
     - _Masonry: 0
     - _Metres: 4.5
-    - _Smoothness: 0.35
+    - _Smoothness: 1.2
     m_Colors:
     - _BaseColor: {r: 1.7, g: 1.75, b: 1.75, a: 1}
     - _FloorColor: {r: 0.95, g: 0.9, b: 0.82, a: 1}

@@ -1,10 +1,8 @@
-// Open sea: four long waves, ripples that mirror the photographed sky, light through the crests, foam on crests and along the shore.
+// Open sea: four long waves, ripples that mirror the sky and its clouds, light through the crests, foam on crests and along the shore.
 Shader "Akik/Laut"
 {
     Properties
     {
-        [NoScaleOffset] _MainTex ("Sky", 2D) = "grey" {}
-        _Rotation ("Sky rotation", Float) = 0
         _Deep ("Deep", Color) = (0.02, 0.09, 0.13, 1)
         _Shallow ("Shallow", Color) = (0.12, 0.42, 0.42, 1)
         _Shore ("The sea ends north of this line", Float) = -345
@@ -20,20 +18,20 @@ Shader "Akik/Laut"
             HLSLPROGRAM
             #pragma vertex vert
             #pragma fragment frag
-            #pragma multi_compile_fog
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
             #pragma multi_compile_fragment _ _LIGHT_COOKIES
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DeclareDepthTexture.hlsl"
-            #include "Langit.hlsl"
+            #include "Derau.hlsl"
+            #include "Atmosfer.hlsl"
             CBUFFER_START(UnityPerMaterial)
                 half4 _Deep, _Shallow;
-                float _Rotation, _Shore;
+                float _Shore;
             CBUFFER_END
-            half _Mendung, _Ombak; // overcast sky and the height of the swell; set by Cuaca and Laut
+            half _Ombak; // height of the swell, set by Laut
 
-            struct Varyings { float4 positionCS : SV_POSITION; float3 world : TEXCOORD0; half3 slope : TEXCOORD1; half fog : TEXCOORD2; };
+            struct Varyings { float4 positionCS : SV_POSITION; float3 world : TEXCOORD0; half3 slope : TEXCOORD1; };
 
             // Rolling wave: moves a point in a circle and adds to the slope. Waves come in from the south-west.
             void Roll(float2 way, float metres, float height, float2 p, inout float3 shift, inout half2 slope)
@@ -59,7 +57,6 @@ Shader "Akik/Laut"
                 o.world += shift * fade;
                 o.slope = half3(slope * fade, shift.y * fade);
                 o.positionCS = TransformWorldToHClip(o.world);
-                o.fog = ComputeFogFactor(o.positionCS.z);
                 return o;
             }
 
@@ -88,7 +85,7 @@ Shader "Akik/Laut"
                 half fresnel = 0.02 + 0.98 * pow(1 - saturate(dot(n, view)), 5);
                 // Seen flat, waves hide each other and the mirror never closes.
                 fresnel = min(fresnel, 0.72);
-                half3 sky = lerp(min(Photograph(mirror, _Rotation, 3), 3) * 0.8, unity_FogColor.rgb * 0.75, _Mendung * 0.9);
+                half3 sky = min(LangitBerawan(mirror), 3) * 0.9;
                 Light sun = GetMainLight(TransformWorldToShadowCoord(i.world), i.world, 1);
                 half3 light = sun.color * (0.25 + 0.75 * saturate(dot(n, sun.direction)) * sun.shadowAttenuation) + SampleSH(half3(0, 1, 0)) * 0.7;
                 half murk = 1 - exp(-under * 0.34);
@@ -110,7 +107,7 @@ Shader "Akik/Laut"
                 half foam = saturate(caps + surf) * saturate(lace * 1.5 + 0.3 * surf + 0.35 * smoothstep(2.4, 4, i.slope.z));
                 colour = lerp(colour, light * 0.85, foam * 0.8);
                 half alpha = saturate(max(max(1 - exp(-under * 1.3), fresnel), foam)) * smoothstep(0, 0.12, under);
-                return half4(MixFog(colour, i.fog), alpha);
+                return half4(Berhawa(colour, i.world), alpha);
             }
             ENDHLSL
         }

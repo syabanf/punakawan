@@ -18,17 +18,16 @@ Shader "Akik/Lebur"
             HLSLPROGRAM
             #pragma vertex vert
             #pragma fragment frag
-            #pragma multi_compile_fog
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
-            #include "Langit.hlsl"
+            #include "Derau.hlsl"
             TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
             CBUFFER_START(UnityPerMaterial)
                 half4 _BaseColor, _Edge;
                 float _Gone;
             CBUFFER_END
             struct Attributes { float4 positionOS : POSITION; float3 normalOS : NORMAL; float2 uv : TEXCOORD0; };
-            struct Varyings { float4 positionCS : SV_POSITION; float2 uv : TEXCOORD0; float3 world : TEXCOORD1; half3 normal : TEXCOORD2; half fog : TEXCOORD3; };
+            struct Varyings { float4 positionCS : SV_POSITION; float2 uv : TEXCOORD0; float3 world : TEXCOORD1; half3 normal : TEXCOORD2; };
             Varyings vert(Attributes v)
             {
                 Varyings o;
@@ -36,7 +35,6 @@ Shader "Akik/Lebur"
                 o.positionCS = TransformWorldToHClip(o.world);
                 o.uv = v.uv;
                 o.normal = TransformObjectToWorldNormal(v.normalOS);
-                o.fog = ComputeFogFactor(o.positionCS.z);
                 return o;
             }
             half4 frag(Varyings i, bool front : SV_IsFrontFace) : SV_Target
@@ -49,7 +47,7 @@ Shader "Akik/Lebur"
                 Light sun = GetMainLight();
                 half3 colour = skin.rgb * (sun.color * saturate(dot(n, sun.direction)) + SampleSH(n));
                 colour = lerp(colour, _Edge.rgb, smoothstep(0.09, 0.015, left) * step(0.001, _Gone));
-                return half4(MixFog(colour, i.fog), 1);
+                return half4(colour, 1);
             }
             ENDHLSL
         }

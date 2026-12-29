@@ -19,7 +19,7 @@ Shader "Akik/Sinar"
             #pragma vertex vert
             #pragma fragment frag
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
-            #include "Langit.hlsl"
+            #include "Derau.hlsl"
             CBUFFER_START(UnityPerMaterial)
                 float _Boost, _Flow;
             CBUFFER_END

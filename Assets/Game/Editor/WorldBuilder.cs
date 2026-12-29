@@ -1193,21 +1193,13 @@ namespace Akik.EditorTools
 
         static Light Look(out Volume volume)
         {
-            var sky = Materials.Get("Langit");
-            sky.SetFloat("_Cover", 0.46f);
-            var toSun = SunDirection((Texture2D)sky.GetTexture("_MainTex"), out _);
-            // Turn the panorama so its sun stands in the west, and lift the light a little above the painted sun.
-            float azimuth = Mathf.Atan2(toSun.x, toSun.z) * Mathf.Rad2Deg;
-            const float west = 292;
-            sky.SetFloat("_Rotation", Mathf.Repeat(azimuth - west, 360));
-            foreach (var water in new[] { "Air", "Air Kawah", "Laut" }) Materials.Get(water).SetFloat("_Rotation", sky.GetFloat("_Rotation"));
-            RenderSettings.skybox = sky;
+            RenderSettings.skybox = Materials.Get("Langit");
             RenderSettings.ambientMode = AmbientMode.Trilight;
             RenderSettings.ambientSkyColor = Palette.SkyCool * 1.02f;
             RenderSettings.ambientEquatorColor = Palette.Hex("6F6A70");
             RenderSettings.ambientGroundColor = Palette.GroundWarm;
-            RenderSettings.fog = true;
-            RenderSettings.fogMode = FogMode.ExponentialSquared;
+            // The Udara pass draws distance.
+            RenderSettings.fog = false;
 
             var sun = new GameObject("Matahari").AddComponent<Light>();
             sun.type = LightType.Directional;
@@ -1216,7 +1208,7 @@ namespace Akik.EditorTools
             // Clouds drift their shadows over the land.
             sun.cookie = Materials.CloudShadow();
             sun.GetUniversalAdditionalLightData().lightCookieSize = Vector2.one * 520;
-            sun.transform.rotation = Quaternion.Euler(31, west + 180, 0);
+            sun.transform.rotation = Quaternion.Euler(WorldMemory.Noon, 112, 0);
             RenderSettings.sun = sun;
 
             volume = new GameObject("Tata warna").AddComponent<Volume>();
@@ -1232,39 +1224,17 @@ namespace Akik.EditorTools
                 return c;
             }
             Effect<Tonemapping>().mode.Override(TonemappingMode.ACES);
-            var bloom = Effect<Bloom>();
-            bloom.intensity.Override(0.35f);
-            bloom.threshold.Override(1.1f);
+            Effect<Bloom>().threshold.Override(1.1f);
             Effect<Vignette>().intensity.Override(0.23f);
-            var grade = Effect<ColorAdjustments>();
-            grade.contrast.Override(24);
-            grade.postExposure.Override(0.35f);
-            // Shadows lean towards the blue of the sky, light towards the sun.
-            var tones = Effect<ShadowsMidtonesHighlights>();
-            tones.shadows.Override(new Vector4(0.95f, 0.98f, 1.06f, 0));
-            tones.highlights.Override(new Vector4(1.08f, 1.01f, 0.9f, 0));
+            Effect<ColorAdjustments>();
+            Effect<WhiteBalance>();
+            Effect<ShadowsMidtonesHighlights>();
+            // WorldMemory changes the grade with the mood of the land.
+            Rona.Ingat.Apply(profile);
             volume.sharedProfile = profile;
 
             Pipelines.Set();
             return sun;
-        }
-
-        /// <summary>Direction of the brightest pixel of a latitude-longitude panorama, as Skybox/Panoramic draws it.</summary>
-        static Vector3 SunDirection(Texture2D panorama, out float brightest)
-        {
-            var pixels = panorama.GetPixels();
-            brightest = 0;
-            int at = 0;
-            for (int i = 0; i < pixels.Length; i++)
-            {
-                float v = pixels[i].maxColorComponent;
-                if (v <= brightest) continue;
-                brightest = v;
-                at = i;
-            }
-            float u = (at % panorama.width + 0.5f) / panorama.width, w = (at / panorama.width + 0.5f) / panorama.height;
-            float longitude = (0.5f - u) * 2 * Mathf.PI, latitude = (w - 0.5f) * Mathf.PI;
-            return new Vector3(Mathf.Cos(longitude) * Mathf.Cos(latitude), Mathf.Sin(latitude), Mathf.Sin(longitude) * Mathf.Cos(latitude));
         }
 
         static void Systems(Light sun, Volume volume)
@@ -1276,6 +1246,7 @@ namespace Akik.EditorTools
             game.AddComponent<QuestLine>();
             game.AddComponent<WorldMemory>().Bind(volume, sun);
             game.AddComponent<Cuaca>();
+            game.AddComponent<Atmosfer>().Bind(Materials.Get("Hamburan"));
             var ui = new GameObject("UI");
             ui.AddComponent<Hud>();
             ui.AddComponent<Markers>();

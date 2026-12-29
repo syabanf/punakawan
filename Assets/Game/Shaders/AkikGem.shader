@@ -30,7 +30,6 @@ Shader "Akik/Gem"
             #pragma vertex vert
             #pragma fragment frag
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
-            #pragma multi_compile_fog
             struct Attributes { float4 positionOS : POSITION; float3 normalOS : NORMAL; };
             struct Varyings
             {
@@ -38,7 +37,6 @@ Shader "Akik/Gem"
                 float3 positionOS : TEXCOORD0;
                 float3 positionWS : TEXCOORD1;
                 float3 normalWS : TEXCOORD2;
-                half fog : TEXCOORD3;
             };
             Varyings vert(Attributes v)
             {
@@ -47,7 +45,6 @@ Shader "Akik/Gem"
                 o.positionWS = TransformObjectToWorld(v.positionOS.xyz);
                 o.positionCS = TransformWorldToHClip(o.positionWS);
                 o.normalWS = TransformObjectToWorldNormal(v.normalOS);
-                o.fog = ComputeFogFactor(o.positionCS.z);
                 return o;
             }
             half4 frag(Varyings i) : SV_Target
@@ -67,7 +64,7 @@ Shader "Akik/Gem"
                 half3 color = stone * (SampleSH(n) + sun.color * lit);
                 color += sun.color * pow(saturate(dot(n, halfway)), 90) * 1.6 * sun.shadowAttenuation;
                 color += stone * _Glow * (0.35 + pow(1 - facing, 2.5) * 1.8);
-                return half4(MixFog(color, i.fog), 1);
+                return half4(color, 1);
             }
             ENDHLSL
         }

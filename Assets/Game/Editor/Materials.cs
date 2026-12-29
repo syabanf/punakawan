@@ -112,18 +112,16 @@ namespace Akik.EditorTools
             Glow("GlowEye", Palette.Hex("C9F5EE"), 3);
             Glow("Bolt", Color.white, 1);
 
-            Ground("Batu", "stacked_stone_wall", new Color(1.35f, 1.4f, 1.4f), 0.1f);
-            Stone("Cadas", "rock_face_03", "stony_dirt_path", new Color(1.7f, 1.75f, 1.75f), new Color(0.95f, 0.9f, 0.82f), 4.5f, 0.35f);
-            Stone("Kuta", "mossy_cobblestone", "forrest_ground_01", new Color(0.95f, 0.98f, 0.96f), new Color(0.8f, 0.95f, 0.6f), 2.3f, 0.12f);
-            Stone("Batu Bodas", "rock_face_03", "rock_face_03", new Color(1.55f, 1.55f, 1.5f), new Color(1.55f, 1.55f, 1.5f), 3, 0.1f);
-            var panorama = Load(Poly + "wasteland_clouds_puresky.hdr");
-            Make("Air", "Akik/Air").SetTexture("_MainTex", panorama);
+            Ground("Batu", "stacked_stone_wall", new Color(1.35f, 1.4f, 1.4f));
+            Stone("Cadas", "rock_face_03", "stony_dirt_path", new Color(1.7f, 1.75f, 1.75f), new Color(0.95f, 0.9f, 0.82f), 4.5f, 1.2f);
+            Stone("Kuta", "mossy_cobblestone", "forrest_ground_01", new Color(0.95f, 0.98f, 0.96f), new Color(0.8f, 0.95f, 0.6f), 2.3f, 1);
+            Stone("Batu Bodas", "rock_face_03", "rock_face_03", new Color(1.55f, 1.55f, 1.5f), new Color(1.55f, 1.55f, 1.5f), 3, 0.8f);
+            Make("Air", "Akik/Air");
             var crater = Make("Air Kawah", "Akik/Air");
-            crater.SetTexture("_MainTex", panorama);
             crater.SetColor("_Deep", Palette.Hex("5FB7AE"));
             crater.SetColor("_Shallow", Palette.Hex("B9DCCB"));
             crater.SetFloat("_Ripple", 0.14f);
-            Make("Laut", "Akik/Laut").SetTexture("_MainTex", panorama);
+            Make("Laut", "Akik/Laut");
             Make("Curug", "Akik/Curug");
             Make("Udara", "Akik/Udara");
             Make("Medan", "Universal Render Pipeline/Terrain/Lit");
@@ -163,9 +161,8 @@ namespace Akik.EditorTools
             var sight = Make("SpiritSight", "Akik/SpiritSight");
             sight.SetColor("_BaseColor", Palette.Merah * 1.8f);
             foreach (var (name, colour) in new[] { ("Umbul maroon", Palette.Maroon * 1.5f), ("Umbul kuning", Palette.Gold * 0.95f) }) Leaf(name, colour, null, 0.07f, 6, 0.1f, 0);
-            var sky = Make("Langit", "Akik/Langit");
-            sky.SetTexture("_MainTex", panorama);
-            sky.SetFloat("_Exposure", 0.9f);
+            Make("Langit", "Akik/Langit");
+            Make("Hamburan", "Akik/Hamburan").SetTexture("_Derau", Relief.CloudNoise());
             AssetDatabase.SaveAssets();
             Link(perModel);
         }
@@ -196,7 +193,7 @@ namespace Akik.EditorTools
         {
             if (e.name.StartsWith("Lawang"))
             {
-                Stone(e.name, "castle_brick_02_red", "forrest_ground_01", new Color(1.05f, 0.95f, 0.9f), new Color(0.8f, 0.95f, 0.6f), 2.2f, 0.1f);
+                Stone(e.name, "castle_brick_02_red", "forrest_ground_01", new Color(1.05f, 0.95f, 0.9f), new Color(0.8f, 0.95f, 0.6f), 2.2f, 1);
                 return;
             }
             string Path(string file) => string.IsNullOrEmpty(file) ? null : Library + file;
@@ -246,7 +243,15 @@ namespace Akik.EditorTools
                 Person(e, color, Load(Path(e.map)), Load(Path(e.normal)), cut);
                 return;
             }
-            var m = Lit(e.name, color, e.smoothness, Path(e.map), Path(e.normal), e.metallic);
+            string photograph = Path(e.map);
+            var m = Lit(e.name, color, e.smoothness, photograph, Path(e.normal) ?? (photograph == null ? null : Relief.Normals(photograph)), e.metallic);
+            // Metal shines evenly; everything else is smooth where its photograph says so.
+            if (photograph != null && e.metallic == 0)
+            {
+                m.SetTexture("_MetallicGlossMap", Load(Relief.Gloss(photograph)));
+                m.EnableKeyword("_METALLICSPECGLOSSMAP");
+                m.SetFloat("_Smoothness", Mathf.Min(1, e.smoothness * 2));
+            }
             if (e.mode == "glass") Transparent(m, false);
             if (cut)
             {
@@ -350,8 +355,12 @@ namespace Akik.EditorTools
         static void Glow(string name, Color color, float strength) =>
             Make(name, "Universal Render Pipeline/Unlit").SetColor("_BaseColor", color * strength);
 
-        static void Ground(string name, string set, Color tint, float smoothness) =>
-            Lit(name, tint, smoothness, Poly + set + "_diff.jpg", Poly + set + "_nor.jpg");
+        static void Ground(string name, string set, Color tint)
+        {
+            var m = Lit(name, tint, 1, Poly + set + "_diff.jpg", Poly + set + "_nor.jpg");
+            m.SetFloat("_SmoothnessTextureChannel", 1);
+            m.EnableKeyword("_SMOOTHNESS_TEXTURE_ALBEDO_CHANNEL_A");
+        }
 
         static Texture2D SoftDot() => Painted("SoftDot", 64, (u, v) =>
             Color.white.Alpha(Mathf.Pow(Mathf.Clamp01(1 - Vector2.Distance(new Vector2(u, v), Vector2.one * 0.5f) * 2), 1.8f)));

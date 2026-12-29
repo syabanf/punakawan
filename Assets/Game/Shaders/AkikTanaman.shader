@@ -73,7 +73,6 @@ Shader "Akik/Tanaman"
             #pragma fragment frag
             #pragma multi_compile_instancing
             #pragma instancing_options assumeuniformscaling
-            #pragma multi_compile_fog
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
             #pragma multi_compile_fragment _ _SHADOWS_SOFT
             #pragma multi_compile_fragment _ _LIGHT_COOKIES
@@ -84,7 +83,7 @@ Shader "Akik/Tanaman"
                 float2 uv : TEXCOORD0;
                 float3 world : TEXCOORD1;
                 half3 normal : TEXCOORD2;
-                half4 patchFog : TEXCOORD3;
+                half3 tint : TEXCOORD3;
             };
 
             Varyings vert(Attributes v)
@@ -102,8 +101,7 @@ Shader "Akik/Tanaman"
                 float own = frac(sin(dot(floor(root.xz * 2), float2(12.99, 78.23))) * 43758.5);
                 float stand = sin(o.world.x * 0.41 + sin(o.world.z * 0.33) * 1.7) * sin(o.world.z * 0.37);
                 half shade = (0.8 + 0.4 * own) * (1 + 0.22 * stand * _Skirt) * lerp(1, lerp(0.5, 1, saturate((o.world.y - root.y) / _Reach)), saturate(_Reach / 12));
-                half3 tint = lerp(half3(1, 1, 1), half3(1.3, 1.08, 0.62), dry) * lerp(half3(0.94, 1.03, 0.98), half3(1.12, 1, 0.8), own);
-                o.patchFog = half4(tint * shade, ComputeFogFactor(o.positionCS.z));
+                o.tint = lerp(half3(1, 1, 1), half3(1.3, 1.08, 0.62), dry) * lerp(half3(0.94, 1.03, 0.98), half3(1.12, 1, 0.8), own) * shade;
                 return o;
             }
 
@@ -114,18 +112,18 @@ Shader "Akik/Tanaman"
                 // Sharpen the edge to one pixel, which alpha to coverage turns into a smooth outline.
                 half edge = saturate((leaf.a - _Cutoff) / max(fwidth(leaf.a), 0.0001) + 0.5);
                 clip(edge - 0.05);
-                half3 albedo = leaf.rgb * _BaseColor.rgb * i.patchFog.rgb * lerp(1, lerp(0.42, 1.08, saturate(i.uv.y)), _Skirt);
+                half3 albedo = leaf.rgb * _BaseColor.rgb * i.tint * lerp(1, lerp(0.42, 1.08, saturate(i.uv.y)), _Skirt);
                 albedo *= 1 - 0.3 * _Basah;
                 half3 n = normalize(i.normal);
                 Light sun = GetMainLight(TransformWorldToShadowCoord(i.world), i.world, 1);
                 half facing = dot(n, sun.direction);
                 half3 look = normalize(i.world - _WorldSpaceCameraPos);
                 half through = saturate(dot(look, sun.direction));
-                half lit = saturate(facing) + _Glow * (through * through * 1.5 + 0.3);
+                half lit = saturate(facing) + _Glow * (through * through * 0.8 + 0.3);
                 half3 colour = albedo * (sun.color * lit * sun.shadowAttenuation + SampleSH(n));
                 // A dull sheen where the sun grazes the blades.
                 colour += sun.color * sun.shadowAttenuation * (0.07 + 0.25 * _Basah) * pow(saturate(dot(n, normalize(sun.direction - look))), 22);
-                return half4(MixFog(colour, i.patchFog.a), edge);
+                return half4(colour, edge);
             }
             ENDHLSL
         }

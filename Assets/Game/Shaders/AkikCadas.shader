@@ -1,4 +1,4 @@
-// Rock: photographs projected from three sides, so a sculpted cave needs no texture layout. Lit like URP Lit, lamps included.
+// Rock: photographs projected from three sides, how smooth it is in their alpha, so a sculpted cave needs no texture layout. Lit like URP Lit, lamps included.
 Shader "Akik/Cadas"
 {
     Properties
@@ -9,7 +9,7 @@ Shader "Akik/Cadas"
         [MainColor] _BaseColor ("Tint", Color) = (1, 1, 1, 1)
         _FloorColor ("Ground tint", Color) = (1, 1, 1, 1)
         _Metres ("Metres per tile", Float) = 3
-        _Smoothness ("Smoothness", Range(0, 1)) = 0.2
+        _Smoothness ("Share of the smoothness in the photographs", Range(0, 2)) = 1
         [Toggle] _Masonry ("Laid stone, never slanted", Float) = 0
     }
     SubShader
@@ -38,7 +38,6 @@ Shader "Akik/Cadas"
             HLSLPROGRAM
             #pragma vertex vert
             #pragma fragment frag
-            #pragma multi_compile_fog
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
             #pragma multi_compile _ _ADDITIONAL_LIGHTS
             #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
@@ -52,7 +51,6 @@ Shader "Akik/Cadas"
                 float4 positionCS : SV_POSITION;
                 float3 world : TEXCOORD0;
                 half3 normal : TEXCOORD1;
-                half fog : TEXCOORD2;
             };
 
             Varyings vert(Attributes v)
@@ -61,7 +59,6 @@ Shader "Akik/Cadas"
                 o.world = TransformObjectToWorld(v.positionOS.xyz);
                 o.positionCS = TransformWorldToHClip(o.world);
                 o.normal = TransformObjectToWorldNormal(v.normalOS);
-                o.fog = ComputeFogFactor(o.positionCS.z);
                 return o;
             }
 
@@ -71,16 +68,16 @@ Shader "Akik/Cadas"
                 half3 share = pow(abs(n), 5);
                 share /= share.x + share.y + share.z;
                 float3 at = i.world / _Metres;
-                half3 rock = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, at.zy).rgb * share.x
-                    + SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, at.xz).rgb * share.y
-                    + SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, at.xy).rgb * share.z;
+                half4 rock = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, at.zy) * share.x
+                    + SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, at.xz) * share.y
+                    + SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, at.xy) * share.z;
                 // Larger and smaller copies of the photograph hide its repeat.
                 half3 large = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, lerp((at.xy + at.zx) * 0.23, float2(at.x + at.z, at.y) * 0.13, _Masonry) + 0.37).rgb;
                 half wide = large.g;
-                rock = lerp(rock, large, 0.45 * (1 - _Masonry));
+                rock.rgb = lerp(rock.rgb, large, 0.45 * (1 - _Masonry));
                 half ground = smoothstep(0.62, 0.86, n.y);
-                half3 floorRock = SAMPLE_TEXTURE2D(_FloorMap, sampler_FloorMap, at.xz).rgb * _FloorColor.rgb;
-                half3 albedo = lerp(rock * _BaseColor.rgb, floorRock, ground) * (0.62 + 1.1 * wide);
+                half4 floorRock = SAMPLE_TEXTURE2D(_FloorMap, sampler_FloorMap, at.xz);
+                half3 albedo = lerp(rock.rgb * _BaseColor.rgb, floorRock.rgb * _FloorColor.rgb, ground) * (0.62 + 1.1 * wide);
 
                 albedo = saturate(albedo) * (1 - 0.4 * _Basah);
                 half3 bx = UnpackNormal(SAMPLE_TEXTURE2D(_BumpMap, sampler_BumpMap, at.zy));
@@ -95,17 +92,16 @@ Shader "Akik/Cadas"
                 input.normalWS = bent;
                 input.viewDirectionWS = GetWorldSpaceNormalizeViewDir(i.world);
                 input.shadowCoord = TransformWorldToShadowCoord(i.world);
-                input.fogCoord = i.fog;
                 input.bakedGI = SampleSH(bent);
                 input.normalizedScreenSpaceUV = GetNormalizedScreenSpaceUV(i.positionCS);
                 input.shadowMask = 1;
                 SurfaceData s = (SurfaceData)0;
                 s.albedo = albedo;
-                s.smoothness = max(_Smoothness * (0.5 + wide), 0.7 * _Basah * (0.4 + wide));
+                s.smoothness = max(saturate(lerp(rock.a, floorRock.a, ground) * _Smoothness), 0.7 * _Basah * (0.4 + wide));
                 s.occlusion = 1;
                 s.alpha = 1;
                 half4 colour = UniversalFragmentPBR(input, s);
-                return half4(MixFog(colour.rgb, i.fog), 1);
+                return half4(colour.rgb, 1);
             }
             ENDHLSL
         }

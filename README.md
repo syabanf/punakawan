@@ -134,6 +134,8 @@ Beberapa model memakai bentuk pengganti: rumah panggung dari Filipina, joglo Jaw
 
 Proyek memakai Unity 6000.7.0f1 dengan modul Web dan Blender 5.3. Di Unity, jalankan menu `Akik` berurutan: `1 Rebuild assets`, `2 Rebuild world`, `3 Build for the web`. Skrip di `BlenderSource` mengolah model unduhan menjadi FBX di `Assets/Game/Models`. Berkas unduhan aslinya tidak disimpan di proyek ini.
 
-Repositori ini tidak memuat `Build/Web`, hasil build sekitar 73 MB. Buat dengan menu `Akik/3 Build for the web` sebelum menjalankan `serve_web.py`.
+Langit tidak memakai foto. `Atmosfer.cs` menghitung hamburan cahaya di udara dan awan volumetrik saat gim berjalan, lalu air, kabut, dan pantulan membaca hasilnya. `Rona.cs` menyimpan color grading tiap suasana: tanah yang lupa, tanah yang ingat, senja Mode Arcade, mendung, dan gua. Foto permukaan yang tidak punya peta relief atau kehalusan mendapatkannya dari `Relief.cs` saat menu `1 Rebuild assets` dijalankan.
+
+Repositori ini tidak memuat `Build/Web`, hasil build sekitar 86 MB. Buat dengan menu `Akik/3 Build for the web` sebelum menjalankan `serve_web.py`.
 
 Bot penguji memainkan cerita dari langkah mana pun lewat `Akik.EditorTools.PlayThrough.Begin(langkah)` saat Play mode, dan mencatat hasilnya di `Logs/playthrough.txt`. `PlayThrough.BeginWild()` menguji kelima titik memancing dan keempat jenis buruan. `PlayThrough.BeginSiege()` memainkan Mode Arcade sampai menang atau kalah.

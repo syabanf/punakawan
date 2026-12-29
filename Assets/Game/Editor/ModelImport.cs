@@ -21,7 +21,7 @@ namespace Akik.EditorTools
         bool Animal => Animals.Contains(System.IO.Path.GetFileNameWithoutExtension(assetPath));
         bool HoldsClips => assetPath == Models + "Raka.fbx";
 
-        public override uint GetVersion() => 14;
+        public override uint GetVersion() => 16;
 
         void OnPreprocessModel()
         {
@@ -68,9 +68,9 @@ namespace Akik.EditorTools
         {
             if (!Ours) return;
             var t = (TextureImporter)assetImporter;
-            bool sky = assetPath.EndsWith(".hdr"), ground = assetPath.Contains("/PolyHaven/");
+            bool ground = assetPath.Contains("/PolyHaven/");
             // Everything is downloaded before the game starts, so textures are crunched and relief is kept small.
-            t.crunchedCompression = !sky;
+            t.crunchedCompression = true;
             t.compressionQuality = 60;
             // A tree card that repeats draws the foot of the tree above its crown.
             if (assetPath.Contains("/Kartu")) t.wrapMode = TextureWrapMode.Clamp;
@@ -86,16 +86,27 @@ namespace Akik.EditorTools
                 t.crunchedCompression = false;
                 t.textureCompression = TextureImporterCompression.Uncompressed;
             }
-            else if (sky)
-            {
-                t.maxTextureSize = 4096;
-                t.mipmapEnabled = false;
-                t.isReadable = true;
-            }
             // Raka's skin fills the screen in conversations; the rest of him gets by with half of it.
             else if (assetPath.Contains("/Raka_")) t.maxTextureSize = assetPath.EndsWith("Raka_00c.jpg") ? 2048 : 1024;
-            if (ground && !sky) t.anisoLevel = 12;
-            if (assetPath.EndsWith(".png")) t.mipMapsPreserveCoverage = true;
+            if (ground) t.anisoLevel = 12;
+            if (Scan != null)
+            {
+                // Smoothness travels in the alpha, which a JPEG lacks: the format has to be asked for.
+                var web = t.GetPlatformTextureSettings("WebGL");
+                (web.overridden, web.maxTextureSize, web.format, web.compressionQuality) = (true, t.maxTextureSize, TextureImporterFormat.DXT5Crunched, 60);
+                t.SetPlatformTextureSettings(web);
+            }
+            if (assetPath.EndsWith(".png") && !assetPath.Contains("/Relief/")) t.mipMapsPreserveCoverage = true;
+        }
+
+        /// <summary>The occlusion, roughness and metal scan that belongs to a photographed surface.</summary>
+        string Scan => assetPath.EndsWith("_diff.jpg") ? assetPath.Replace("_diff.jpg", "_arm.jpg") : null;
+
+        void OnPostprocessTexture(Texture2D texture)
+        {
+            if (Scan == null) return;
+            context.DependsOnSourceAsset(Scan);
+            Relief.Bake(texture, Scan);
         }
     }
 }

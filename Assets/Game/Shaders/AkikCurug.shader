@@ -18,24 +18,24 @@ Shader "Akik/Curug"
             HLSLPROGRAM
             #pragma vertex vert
             #pragma fragment frag
-            #pragma multi_compile_fog
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
-            #include "Langit.hlsl"
+            #include "Derau.hlsl"
+            #include "Atmosfer.hlsl"
             CBUFFER_START(UnityPerMaterial)
                 float _Width;
                 half4 _Clear;
             CBUFFER_END
 
             struct Attributes { float4 positionOS : POSITION; float2 uv : TEXCOORD0; };
-            struct Varyings { float4 positionCS : SV_POSITION; float2 uv : TEXCOORD0; half fog : TEXCOORD1; };
+            struct Varyings { float4 positionCS : SV_POSITION; float2 uv : TEXCOORD0; float3 world : TEXCOORD1; };
 
             Varyings vert(Attributes v)
             {
                 Varyings o;
-                o.positionCS = TransformObjectToHClip(v.positionOS.xyz);
+                o.world = TransformObjectToWorld(v.positionOS.xyz);
+                o.positionCS = TransformWorldToHClip(o.world);
                 o.uv = v.uv;
-                o.fog = ComputeFogFactor(o.positionCS.z);
                 return o;
             }
 
@@ -52,7 +52,7 @@ Shader "Akik/Curug"
                 Light sun = GetMainLight();
                 half3 light = sun.color * 0.36 + SampleSH(half3(0, 1, 0)) * 0.7;
                 half3 colour = lerp(_Clear.rgb * 0.7, half3(0.95, 0.98, 1), white) * light;
-                return half4(MixFog(colour, i.fog), edge * lerp(0.5, 0.96, white));
+                return half4(Berhawa(colour, i.world), edge * lerp(0.5, 0.96, white));
             }
             ENDHLSL
         }

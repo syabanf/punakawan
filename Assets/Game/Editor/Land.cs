@@ -323,7 +323,8 @@ namespace Akik.EditorTools
             layer.tileSize = Vector2.one * metres;
             layer.tileOffset = new Vector2(Mathf.Repeat(area.x - Near.x, metres), Mathf.Repeat(area.y - Near.y, metres));
             layer.diffuseRemapMax = new Vector4(tint.r, tint.g, tint.b, 1);
-            layer.smoothness = 0;
+            // The photograph carries it in its alpha.
+            layer.smoothness = 1;
             EditorUtility.SetDirty(layer);
             return layer;
         }

@@ -74,7 +74,6 @@ Shader "Akik/Tubuh"
             HLSLPROGRAM
             #pragma vertex vert
             #pragma fragment frag
-            #pragma multi_compile_fog
             #pragma shader_feature_local _NORMALMAP
             #pragma shader_feature_local_fragment _UKIR
             #pragma shader_feature_local_fragment _ALPHATEST_ON
@@ -91,8 +90,7 @@ Shader "Akik/Tubuh"
                 float3 world : TEXCOORD1;
                 half3 normal : TEXCOORD2;
                 half4 tangent : TEXCOORD3;
-                half fog : TEXCOORD4;
-                half vest : TEXCOORD5;
+                half vest : TEXCOORD4;
             };
 
             Varyings vert(Attributes v)
@@ -104,7 +102,6 @@ Shader "Akik/Tubuh"
                 o.tangent = half4(TransformObjectToWorldDir(v.tangentOS.xyz), v.tangentOS.w * GetOddNegativeScale());
                 o.uv = TRANSFORM_TEX(v.uv, _BaseMap);
                 o.vest = v.color.r;
-                o.fog = ComputeFogFactor(o.positionCS.z);
                 return o;
             }
 
@@ -150,7 +147,6 @@ Shader "Akik/Tubuh"
                 input.normalWS = n;
                 input.viewDirectionWS = view;
                 input.shadowCoord = TransformWorldToShadowCoord(i.world);
-                input.fogCoord = i.fog;
                 input.bakedGI = SampleSH(n);
                 input.normalizedScreenSpaceUV = GetNormalizedScreenSpaceUV(i.positionCS);
                 input.shadowMask = 1;
@@ -186,7 +182,7 @@ Shader "Akik/Tubuh"
                 half3 stage = half3(1, 0.5, 0.2) * edge.x * 1.5 + half3(0.2, 0.85, 0.55) * edge.y * 0.9;
                 colour += _Tepi * cavity * stage * (0.10 + plain * lerp(0.9, 2.2, metal) + 0.25 * gloss * graze * dull) * (0.35 + dot(input.bakedGI, 0.6));
                 colour += glow;
-                return half4(MixFog(colour, i.fog), 1);
+                return half4(colour, 1);
             }
             ENDHLSL
         }
