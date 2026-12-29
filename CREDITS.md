@@ -85,8 +85,7 @@ Hampir semua bangunan, tokoh, hewan, dan tumbuhan di permainan ini berasal dari 
 - [Poly Haven](https://polyhaven.com):
   - Tumbuhan dan benda: grass_medium_01, fern_02 (Rico Cilliers, Rob Tuytel), wooden_crate_02 (James Ray Cock, Jurita Burger), wicker_basket_02 (Kuutti Siitonen), rock_moss_set_01 (Kless Gyzen), dead_tree_trunk_02 dan root_cluster_01 (Jenelle van Heerden, Rico Cilliers).
   - Pantai: coastal_cliff_02, coast_sand_01 (Rob Tuytel), coastal_cliff_04, coast_rocks_03, coast_land_rocks_03 (Rob Tuytel, Rico Cilliers).
-  - Permukaan: aerial_rocks_02, forrest_ground_01, brown_mud_leaves_01, fabric_leather_02 (Rob Tuytel), stony_dirt_path, dirt_floor (eye-candy.xyz), stacked_stone_wall (Dimitrios Savva), mossy_cobblestone, castle_brick_02_red, rock_face_03 (Dario Barresi, Rico Cilliers), rough_linen, floral_jacquard (Rico Cilliers, colormass).
-  - Langit: wasteland_clouds_puresky.
+  - Permukaan (foto warna, relief, dan peta kekasaran): aerial_rocks_02, forrest_ground_01, brown_mud_leaves_01, fabric_leather_02 (Rob Tuytel), stony_dirt_path, dirt_floor (eye-candy.xyz), stacked_stone_wall (Dimitrios Savva), mossy_cobblestone, castle_brick_02_red, rock_face_03 (Dario Barresi, Rico Cilliers), rough_linen, floral_jacquard (Rico Cilliers, colormass).
 
 ## Huruf
 
