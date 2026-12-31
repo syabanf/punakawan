@@ -95,6 +95,8 @@ Inter dan [Cinzel](https://github.com/google/fonts/tree/main/ofl/cinzel) (The Ci
 
 [PeerJS 1.5.5](https://github.com/peers/peerjs), hak cipta Michelle Bu dan Eric Zhang, lisensi [MIT](https://github.com/peers/peerjs/blob/master/LICENSE). Menghubungkan HP dan komputer di situs web.
 
+[MediaPipe Tasks Vision 1.5.0 dan model Hand Landmarker](https://github.com/google-ai-edge/mediapipe), hak cipta Google, lisensi Apache 2.0. Membaca tangan di depan kamera. Teks lisensinya ada di folder `tangan`.
+
 ## Dibuat khusus untuk permainan ini
 
 Gua dan tebingnya, pagar bambu, andang, serpihan akik, senjata para jurig, kain Petruk, medan, shader, efek, suara, serta seluruh kode.
