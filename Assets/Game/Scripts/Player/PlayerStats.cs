@@ -81,7 +81,8 @@ namespace Akik
         public void Hurt(float amount)
         {
             if (Health <= 0) return;
-            Health -= amount * Wardrobe.Perks.hurt;
+            // Hands answer later than keys, so they are forgiven more.
+            Health -= amount * Wardrobe.Perks.hurt * (Tangan.Flying ? 0.6f : 1);
             lastHurt = Time.time;
             Audio.Play(Sfx.Hurt);
             Damaged?.Invoke();

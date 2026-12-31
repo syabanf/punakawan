@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 namespace Akik
 {
-    /// <summary>Title, pause, settings, phone, upgrade and ending screens. A screen is rebuilt whenever it opens or its content changes.</summary>
+    /// <summary>Title, pause, settings, phone, hands, upgrade and ending screens. A screen is rebuilt whenever it opens or its content changes.</summary>
     public class Menus : MonoBehaviour
     {
         static readonly Vector2 Mid = new(0.5f, 0.5f), Left = new(0, 0.5f);
@@ -32,6 +32,7 @@ namespace Akik
                 Open();
             };
             Remot.I.Changed += PhoneChanged;
+            Tangan.I.Changed += HandsChanged;
             Rebuild();
         }
 
@@ -122,16 +123,17 @@ namespace Akik
             Text(Loc.T("Kawali, 1371. Kabut memakan ingatan Galuh. Asah batumu, rentangkan busurmu, kembalikan ceritanya.",
                 "Kawali, 1371. Fog is eating the memory of Galuh. Polish your stone, draw your bow, bring its stories back."),
                 Left, new(x + 6, 36), new(640, 84), 25, Palette.Cream.Alpha(0.85f), TextAlignmentOptions.TopLeft);
-            float y = -64;
+            float y = -56;
             void Item(string label, UnityEngine.Events.UnityAction act, bool primary = false)
             {
-                UiKit.Button(page, label, Left, new Vector2(x, y), new Vector2(420, 60), act, primary);
-                y -= 70;
+                UiKit.Button(page, label, Left, new Vector2(x, y), new Vector2(420, 54), act, primary);
+                y -= 62;
             }
             if (SaveSystem.Exists) Item(Loc.T("Lanjutkan", "Continue"), () => GameManager.I.Begin(true), true);
             Item(Loc.T("Mulai baru", "New game"), () => GameManager.I.Begin(false), !SaveSystem.Exists);
             Item(Loc.T("Mode Arcade", "Arcade Mode"), GameManager.I.BeginSiege);
             Item(Loc.T("Kontroler HP", "Phone controller"), OpenPhone);
+            Item(Loc.T("Kontrol tangan", "Hand control"), () => Turn(Hands));
             Item(Loc.T("Pengaturan", "Settings"), () => Turn(Settings));
             Item(Loc.T("English", "Bahasa Indonesia"), SwitchLanguage);
             if (Application.platform != RuntimePlatform.WebGLPlayer) Item(Loc.T("Keluar", "Quit"), Application.Quit);
@@ -157,7 +159,16 @@ namespace Akik
             if (sheet == Phone) Rebuild();
         }
 
-        void OnDestroy() => Remot.I.Changed -= PhoneChanged;
+        void HandsChanged()
+        {
+            if (sheet == Hands) Rebuild();
+        }
+
+        void OnDestroy()
+        {
+            Remot.I.Changed -= PhoneChanged;
+            Tangan.I.Changed -= HandsChanged;
+        }
 
         void Settings()
         {
@@ -210,6 +221,87 @@ namespace Akik
             Turn(Phone);
         }
 
+        /// <summary>Camera, calibration and the gestures of the hand control for Mode Arcade.</summary>
+        void Hands()
+        {
+            var hands = Tangan.I;
+            Shade(0.86f);
+            UiKit.Box(page, "Board", Mid, new(0, 10), new(1560, 860)).Paint(Color.white, UiKit.Panel);
+            Heading(Loc.T("KONTROL TANGAN", "HAND CONTROL"), 350, 60, 1100);
+            void Line(string text, float y, Color color) => Text(text, Mid, new(0, y), new(1000, 110), 27, color);
+            float x = 0;
+            void Choice(string label, UnityEngine.Events.UnityAction act, float width = 330)
+            {
+                UiKit.Button(page, label, Mid, new(x, -345), new(width, 62), act, true);
+                x += 360;
+            }
+            void Back() => Choice(Loc.T("Kembali", "Back"), () => Turn(null));
+            switch (hands.State)
+            {
+                case Tangan.Link.Ready:
+                    Stage();
+                    for (int i = 0; i < HandControls.Length; i++)
+                    {
+                        float y = 200 - i * 50;
+                        Text(HandControls[i].key, Mid, new(205, y), new(330, 44), 23, Palette.Gold, TextAlignmentOptions.Left);
+                        Text(HandControls[i].use, Mid, new(555, y), new(350, 44), 23, Palette.Cream, TextAlignmentOptions.Left);
+                    }
+                    // Playing on takes the place of the button that turned the camera on, where the mouse still rests.
+                    x = -180;
+                    if (Siege.On) Choice(Loc.T("Lanjut main", "Resume"), () => GameManager.I.Set(GameState.Playing));
+                    else Choice(Loc.T("Main Mode Arcade", "Play Arcade Mode"), GameManager.I.BeginSiege);
+                    x = -540;
+                    Choice(Loc.T("Kalibrasi ulang", "Calibrate again"), hands.Calibrate);
+                    x = 180;
+                    Choice(Loc.T("Matikan kamera", "Turn camera off"), hands.Close);
+                    Back();
+                    break;
+                case Tangan.Link.Steady:
+                    Stage();
+                    Text(Loc.T("Duduk sekitar satu lengan dari kamera. Angkat kedua telapak terbuka setinggi dada, beri jarak selebar bahu, lalu diam sampai garis emas penuh.",
+                        "Sit about an arm's length from the camera. Hold both palms open at chest height, shoulder width apart, and keep still until the gold line is full."),
+                        Mid, new(390, 60), new(620, 260), 28, Palette.Cream);
+                    Back();
+                    break;
+                case Tangan.Link.Asking:
+                    Line(Loc.T("Izinkan kamera di browser. Pendeteksi tangan sedang dimuat.", "Allow the camera in your browser. The hand detector is loading."), 40, Palette.Cream);
+                    Back();
+                    break;
+                default:
+                    if (hands.State == Tangan.Link.Failed)
+                        Line(hands.Problem switch
+                        {
+                            "denied" => Loc.T("Browser menolak kamera. Izinkan kamera untuk situs ini, lalu coba lagi.", "The browser refused the camera. Allow it for this site and try again."),
+                            "camera" => Loc.T("Kamera tidak ditemukan atau sedang dipakai aplikasi lain.", "No camera was found, or another app is using it."),
+                            _ => Loc.T("Pendeteksi tangan gagal dimuat. Periksa internet, lalu coba lagi.", "The hand detector did not load. Check your internet and try again."),
+                        }, 190, Palette.Dusk);
+                    Line(Loc.T("Terbangkan Petruk di Mode Arcade dengan kedua tangan di depan kamera.", "Fly Petruk in Arcade Mode with both hands in front of the camera."), 80, Palette.Cream);
+                    Line(Loc.T("Gambar kamera hanya diolah di komputer ini dan tidak dikirim ke mana pun. Pendeteksi tangan perlu unduhan sekitar 12 MB.",
+                        "The camera picture is only processed on this computer and sent nowhere. The hand detector is a download of about 12 MB."), -30, Palette.Cream.Alpha(0.8f));
+                    x = -180;
+                    Choice(Loc.T("Nyalakan kamera", "Turn camera on"), hands.Open);
+                    Back();
+                    break;
+            }
+
+            // The web page draws the camera picture over this place.
+            void Stage() => hands.Page = UiKit.Box(page, "Camera", Mid, new(-370, 0), new(700, 525));
+        }
+
+        static (string key, string use)[] HandControls => new[]
+        {
+            (Loc.T("Geser tangan kiri", "Move left hand"), Loc.T("Terbang ke arah itu", "Fly that way")),
+            (Loc.T("Kiri mengepal", "Left fist"), Loc.T("Terbang cepat", "Fly fast")),
+            (Loc.T("Dua tangan naik / turun", "Both hands up / down"), Loc.T("Naik / turun", "Climb / sink")),
+            (Loc.T("Geser tangan kanan", "Move right hand"), Loc.T("Pindah sasaran", "Change target")),
+            (Loc.T("Kanan mengepal", "Right fist"), Loc.T("Sinar, pukul bila dekat", "Beam, blows up close")),
+            (Loc.T("Kanan mencubit", "Right pinch"), Loc.T("Percik, tendang bila dekat", "Sparks, a kick up close")),
+            (Loc.T("Kanan dua jari", "Right two fingers"), Loc.T("Melesat", "Dash")),
+            (Loc.T("Kanan tiga jari", "Right three fingers"), Loc.T("Minum cai jahe", "Drink ginger brew")),
+            (Loc.T("Dua telapak didekatkan", "Palms brought together"), Loc.T("Perisai", "Shield")),
+            (Loc.T("Dua kepalan didekatkan", "Fists brought together"), Loc.T("Hantam Bumi", "Earthbreaker")),
+        };
+
         void Pause()
         {
             Shade(0.8f, new(-560, 60));
@@ -228,11 +320,12 @@ namespace Akik
                 Item(Loc.T("Ganti busana", "Change clothes"), GameManager.I.OpenWardrobe);
             }
             Item(Loc.T("Kontroler HP", "Phone controller"), OpenPhone);
+            if (Siege.On) Item(Loc.T("Kontrol tangan", "Hand control"), () => Turn(Hands));
             Item(Loc.T("Pengaturan", "Settings"), () => Turn(Settings));
             Item(Loc.T("English", "Bahasa Indonesia"), SwitchLanguage);
             Item(Loc.T("Ke layar judul", "Quit to title"), GameManager.I.Restart);
 
-            var controls = Siege.On ? SkyControls : GroundControls;
+            var controls = Tangan.Flying ? HandControls : Siege.On ? SkyControls : GroundControls;
             float step = Siege.On ? 48 : 41;
             var card = UiKit.Box(page, "Controls", Mid, new(290, 0), new(980, controls.Length * step + 150));
             card.Paint(Color.white, UiKit.Panel);

@@ -7,7 +7,7 @@ namespace Akik
 {
     public enum Act { Jump, Attack, Heavy, Counter, Dodge, Crouch, Interact, Power, Vision, Heal, Whistle, Upgrade, Wardrobe, Lock, Pause, Submit, Language }
 
-    /// <summary>Keyboard, mouse, gamepad and phone in one place. Tests drive the game through the Virtual fields.</summary>
+    /// <summary>Keyboard, mouse, gamepad, phone and bare hands in one place. Tests drive the game through the Virtual fields.</summary>
     public static class GameInput
     {
         public static bool Virtual;
@@ -40,7 +40,7 @@ namespace Akik
                 if (Virtual) return Vector2.zero;
                 var v = Mouse.current != null ? Mouse.current.delta.ReadValue() * 0.11f : Vector2.zero;
                 if (Gamepad.current != null) v += Gamepad.current.rightStick.ReadValue() * (170 * Time.unscaledDeltaTime);
-                return v + Remot.Look;
+                return v + Remot.Look + Tangan.Look;
             }
         }
 

@@ -4,7 +4,7 @@ namespace Akik
 {
     /// <summary>
     /// The lock on one enemy, on the ground and in the air. The camera, the blows and the stone stay on it; a flick of the mouse
-    /// or a turn of the wheel passes it to the neighbour on that side, and a kill passes it to the next one.
+    /// or the hand, or a turn of the wheel passes it to the neighbour on that side, and a kill passes it to the next one.
     /// </summary>
     [DefaultExecutionOrder(-20)]
     public class Kunci : MonoBehaviour
@@ -33,7 +33,12 @@ namespace Akik
         {
             if (!GameManager.Playing) return;
             if (GameInput.Down(Act.Lock)) Hold(Target == null ? Best(0) : null);
-            if (Target == null) return;
+            if (Target == null)
+            {
+                // Hands are too coarse to aim with, so they always have a target.
+                if (Tangan.Flying && motor.Motion != Motion.Dead && Best(0) is { } first) Hold(first);
+                return;
+            }
             if (motor.Motion == Motion.Dead) Hold(null);
             else if (!EnemyDirector.I.Foes.Contains(Target)) Hold(Best(0));
             else if (Far(Target) > Range * 1.35f) Hold(null);
@@ -51,7 +56,7 @@ namespace Akik
         void Pass()
         {
             drift = Mathf.MoveTowards(drift + GameInput.Look.x, 0, Forget * Time.deltaTime);
-            int side = GameInput.Scroll != 0 ? GameInput.Scroll : Mathf.Abs(drift) > Flick ? (int)Mathf.Sign(drift) : 0;
+            int side = GameInput.Scroll != 0 ? GameInput.Scroll : Tangan.Flick != 0 ? Tangan.Flick : Mathf.Abs(drift) > Flick ? (int)Mathf.Sign(drift) : 0;
             if (side == 0 || Time.time < nextPass) return;
             nextPass = Time.time + 0.35f;
             drift = 0;

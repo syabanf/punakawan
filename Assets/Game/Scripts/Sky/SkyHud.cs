@@ -19,6 +19,8 @@ namespace Akik
         Image cross;
         Camera cam;
         Canvas canvas;
+        RectTransform hints;
+        bool byHand;
         float shownScore;
 
         void Awake()
@@ -43,6 +45,7 @@ namespace Akik
 
             Radar();
             Keys();
+            Tangan.I.Corner = UiKit.Box(root, "Player", new(0, 0.5f), new(40, 60), new(260, 195));
         }
 
         void Radar()
@@ -58,8 +61,10 @@ namespace Akik
 
         void Keys()
         {
-            var row = UiKit.Box(root, "Keys", BottomRight, new(-76 - Dial - 76, 64), new(300, 226));
-            var keys = new (string key, string use)[]
+            if (hints) Destroy(hints.gameObject);
+            byHand = Tangan.Flying;
+            var row = hints = UiKit.Box(root, "Keys", BottomRight, new(-76 - Dial - 76, 64), new(300, 226));
+            var keys = byHand ? HandKeys : new (string key, string use)[]
             {
                 (Loc.T("Kiri", "Left"), Loc.T("Sinar", "Beam")), (Loc.T("Kanan", "Right"), Loc.T("Percik / tendang", "Sparks / kick")), ("Q", Loc.T("Perisai", "Shield")), ("T", Loc.T("Kunci musuh", "Lock on")),
                 ("E", Loc.T("Melesat", "Dash")), (Loc.T("Spasi / C", "Space / C"), Loc.T("Naik / turun", "Up / down")),
@@ -72,10 +77,17 @@ namespace Akik
             }
         }
 
+        static (string key, string use)[] HandKeys => new[]
+        {
+            (Loc.T("Kepal", "Fist"), Loc.T("Sinar", "Beam")), (Loc.T("Cubit", "Pinch"), Loc.T("Percik / tendang", "Sparks / kick")), (Loc.T("2 jari", "2 fingers"), Loc.T("Melesat", "Dash")),
+            (Loc.T("3 jari", "3 fingers"), Loc.T("Cai jahe", "Ginger brew")), (Loc.T("2 telapak", "2 palms"), Loc.T("Perisai", "Shield")), (Loc.T("2 kepal", "2 fists"), Loc.T("Hantam Bumi", "Earthbreaker")),
+        };
+
         void LateUpdate()
         {
             root.gameObject.SetActive(GameManager.Playing);
             if (!GameManager.Playing) return;
+            if (byHand != Tangan.Flying) Keys();
             var siege = Siege.I;
             shownScore = Mathf.MoveTowards(shownScore, siege.Score, Mathf.Max(400, siege.Score - shownScore) * 3 * Time.unscaledDeltaTime);
             score.text = Mathf.RoundToInt(shownScore).ToString("N0", System.Globalization.CultureInfo.InvariantCulture);

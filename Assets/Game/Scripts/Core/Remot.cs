@@ -110,17 +110,20 @@ namespace Akik
         void Press(string[] words)
         {
             if (pad == null || words.Length != 6) return;
-            float Number(int i) => float.TryParse(words[i], NumberStyles.Float, CultureInfo.InvariantCulture, out var n) && float.IsFinite(n) ? n : 0;
-            uint mask = (uint)Number(3);
-            InputSystem.QueueStateEvent(pad, new GamepadState
-            {
-                leftStick = Vector2.ClampMagnitude(new Vector2(Number(1), Number(2)), 1),
-                buttons = mask & (1u << LeftTrigger) - 1,
-                leftTrigger = mask >> LeftTrigger & 1,
-                rightTrigger = mask >> RightTrigger & 1,
-            });
-            turned += new Vector2(Number(4), Number(5));
+            InputSystem.QueueStateEvent(pad, Pad(new Vector2(Number(words[1]), Number(words[2])), (uint)Number(words[3])));
+            turned += new Vector2(Number(words[4]), Number(words[5]));
         }
+
+        public static float Number(string word) => float.TryParse(word, NumberStyles.Float, CultureInfo.InvariantCulture, out var n) && float.IsFinite(n) ? n : 0;
+
+        /// <summary>A gamepad with this left stick and these buttons, as the web page numbers them.</summary>
+        public static GamepadState Pad(Vector2 stick, uint mask) => new()
+        {
+            leftStick = Vector2.ClampMagnitude(stick, 1),
+            buttons = mask & (1u << LeftTrigger) - 1,
+            leftTrigger = mask >> LeftTrigger & 1,
+            rightTrigger = mask >> RightTrigger & 1,
+        };
 
         void Update()
         {

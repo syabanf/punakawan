@@ -24,6 +24,27 @@ Lewat `serve_web.py`, server itu sendiri yang meneruskan tombol. macOS bisa bert
 
 Di hosting statis seperti GitHub Pages, HP dan komputer tersambung langsung lewat WebRTC. Server publik PeerJS (`0.peerjs.com`) mempertemukan keduanya dan melihat kode serta alamat IP mereka. Kalau server itu mati, permainannya tetap jalan tanpa kontroler HP. Kodenya ada di `Assets/WebGLTemplates/Akik/pasang.js`.
 
+### Kontrol tangan di depan kamera
+
+Mode Arcade bisa dimainkan dengan kedua tangan, tanpa alat tambahan. Pilih "Kontrol tangan" di layar judul, nyalakan kamera, lalu angkat kedua telapak terbuka setinggi dada sampai garis emas penuh. Posisi itu menjadi titik tengah.
+
+| Gestur | Aksi |
+| --- | --- |
+| Geser tangan kiri | Terbang ke arah itu |
+| Kiri mengepal | Terbang cepat |
+| Dua tangan naik / turun | Naik / turun |
+| Geser tangan kanan | Pindah sasaran |
+| Kanan mengepal | Sinar, pukul bila dekat |
+| Kanan mencubit | Percik, tendang bila dekat |
+| Kanan dua jari | Melesat |
+| Kanan tiga jari | Minum cai jahe |
+| Dua telapak didekatkan | Perisai |
+| Dua kepalan didekatkan | Hantam Bumi |
+
+Permainan mengunci musuh sendiri, dan kerusakan yang diterima Petruk turun menjadi 60 persen. Di menu, tangan kiri memilih dan kepalan kanan menekan. Kamera hanya bekerja lewat HTTPS atau `localhost`.
+
+MediaPipe Hand Landmarker mengolah gambar kamera di dalam browser, dan gambarnya tidak dikirim ke mana pun. Pustaka itu aslinya melaporkan data pemakaian ke Google. `tangan/pekerja.js` menolak semua permintaan ke luar situs, jadi laporan itu tidak terkirim. Pembaca gesturnya ada di `Assets/WebGLTemplates/Akik/tangan.js`.
+
 ## Alur cerita
 
 Bab pertama berlangsung di kampung, dayeuh Kawali, keraton Surawisesa, rimba barat, Gua Akik, Candi Cangkuang, dan Astana Gede. Setelah Sang Kabut Lupa kalah, gerbang timur terbuka dan bab kedua dimulai:
